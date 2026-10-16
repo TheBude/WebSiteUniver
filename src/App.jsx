@@ -7,8 +7,9 @@ import NewsSection from './components/NewsSection';
 import UniversityStats from './components/UniversityStats';
 import RectorWelcome from './components/RectorWelcome';
 import Footer from './components/Footer';
-import InnerPage from './components/InnerPage';
 import ScrollReveal from './components/ScrollReveal';
+
+const InnerPage = React.lazy(() => import('./components/InnerPage'));
 import SamduFloatingLocationPill from './components/SamduFloatingLocationPill';
 import SamduChatBot from './components/SamduChatBot';
 import SpecialViewArea from './components/SpecialViewArea';
@@ -222,12 +223,22 @@ export default function App() {
           </>
         ) : (
           /* To'liq SPA ichki sahifa ko'rinishi */
-          <InnerPage
-            pageIdentifier={currentHash}
-            language={language}
-            onBack={handleBackToHome}
-            onNavigate={handleNavigate}
-          />
+          <React.Suspense
+            fallback={
+              <div className="samdu-inner-page-container py-24 text-center">
+                <div className="inline-block h-8 w-8 animate-spin rounded-full border-4 border-solid border-blue-600 border-r-transparent motion-reduce:animate-[spin_1.5s_linear_infinite]" role="status">
+                  <span className="sr-only">Yuklanmoqda...</span>
+                </div>
+              </div>
+            }
+          >
+            <InnerPage
+              pageIdentifier={currentHash}
+              language={language}
+              onBack={handleBackToHome}
+              onNavigate={handleNavigate}
+            />
+          </React.Suspense>
         )}
       </main>
 

@@ -88,6 +88,9 @@ export default function HeaderBanner({
                             src={`${import.meta.env.BASE_URL}SamduLogo.png`}
                             alt={t('SamDu Gerbi')}
                             className="w-full h-full object-contain"
+                            width="56"
+                            height="56"
+                            decoding="async"
                             onError={(e) => {
                                 e.currentTarget.style.display = 'none';
                                 if (e.currentTarget.nextElementSibling) {

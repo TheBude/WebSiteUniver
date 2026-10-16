@@ -212,6 +212,8 @@ export default function NewsPage({ language = 'uz', onBack }) {
                 src={featuredArticle.image}
                 alt={featuredArticle.title[language] || featuredArticle.title.uz}
                 className="samdu-hero-img"
+                loading="lazy"
+                decoding="async"
               />
               <span className="samdu-hero-badge">
                 {featuredArticle.category[language] || featuredArticle.category.uz}
@@ -276,7 +278,7 @@ export default function NewsPage({ language = 'uz', onBack }) {
                 onKeyDown={(e) => e.key === 'Enter' && setActiveArticle(article)}
               >
                 <div className="samdu-card-img-box">
-                  <img src={article.image} alt={title} className="samdu-card-thumb" />
+                  <img src={article.image} alt={title} className="samdu-card-thumb" loading="lazy" decoding="async" />
                   <span className="samdu-card-category-badge">{category}</span>
                 </div>
 
@@ -403,6 +405,8 @@ export default function NewsPage({ language = 'uz', onBack }) {
               <img
                 src={activeArticle.image}
                 alt={activeArticle.title[language] || activeArticle.title.uz}
+                loading="lazy"
+                decoding="async"
               />
               <span className="samdu-modal-category">
                 {activeArticle.category[language] || activeArticle.category.uz}

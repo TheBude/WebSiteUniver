@@ -75,6 +75,10 @@ export default function RectorWelcome({ language = 'uz', onNavigate }) {
               src="https://www.samdu.uz/upload/images/69098ad6aa03f-69098ad6aa040-69098ad6aa041-69098ad6aa042.jpg"
               alt={t('Rustam Ibragimovich Xolmurodov')}
               className="samdu-rector-img"
+              loading="lazy"
+              decoding="async"
+              width="400"
+              height="400"
             />
             <div className="samdu-rector-tag">
               <span>{t('Universitet rektori')}</span>

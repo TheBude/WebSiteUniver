@@ -18,12 +18,13 @@ export default function HomeCarousel({ language = 'uz' }) {
 
   useEffect(() => {
     const intervalId = window.setInterval(() => {
+      if (typeof document !== 'undefined' && document.hidden) return;
       setDirection('next');
       setActiveIndex((prev) => (prev + 1) % homeCarouselSlides.length);
     }, 5000);
 
     return () => window.clearInterval(intervalId);
-  }, [activeIndex]);
+  }, []);
 
   const slide = homeCarouselSlides[activeIndex];
 
@@ -39,7 +40,14 @@ export default function HomeCarousel({ language = 'uz' }) {
         className={`home-carousel__slide home-carousel__slide--${direction}`}
         key={`${activeIndex}-${language}`}
       >
-        <img className="home-carousel__image" src={slide.image} alt={altText} />
+        <img
+          className="home-carousel__image"
+          src={slide.image}
+          alt={altText}
+          loading="eager"
+          fetchPriority="high"
+          decoding="async"
+        />
         <div className="home-carousel__shade" />
         <div className="home-carousel__content">
           {categoryText && <p className="home-carousel__category">{categoryText}</p>}

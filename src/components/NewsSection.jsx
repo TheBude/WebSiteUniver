@@ -189,6 +189,8 @@ export default function NewsSection({ language = 'uz', onNewsClick }) {
               <img
                 src={featured.image}
                 alt={featured.title[language] || featured.title.uz}
+                loading="lazy"
+                decoding="async"
               />
               <span className="samdu-category-tag">
                 {featured.category[language] || featured.category.uz}
@@ -246,6 +248,8 @@ export default function NewsSection({ language = 'uz', onNewsClick }) {
                   <img
                     src={item.image}
                     alt={item.title[language] || item.title.uz}
+                    loading="lazy"
+                    decoding="async"
                   />
                 </div>
                 <div className="samdu-side-info">

@@ -185,6 +185,7 @@ html.spc-hide-images [style*="background-image"]:not(.keep-visible) {
 .scroll-reveal.is-visible {
   opacity: 1;
   transform: translate(0, 0) scale(1);
+  will-change: auto;
 }
 
 /* Stagger cascade children inside .reveal-cascade.is-visible */

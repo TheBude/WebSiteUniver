@@ -1,4 +1,4 @@
-import React, { useState, useEffect, useRef } from 'react';
+import React, { useState, useEffect, useRef, useMemo } from 'react';
 import './QuickServices.css';
 
 const servicesData = [
@@ -189,6 +189,7 @@ export default function QuickServices({ language = 'uz', onServiceClick }) {
     if (isPaused) return undefined;
 
     const interval = setInterval(() => {
+      if (typeof document !== 'undefined' && document.hidden) return;
       setStartIndex((prev) => (prev + 1) % total);
     }, 2800);
 
@@ -216,10 +217,13 @@ export default function QuickServices({ language = 'uz', onServiceClick }) {
   };
 
   // Joriy ekranda ko'rsatiladigan kartalar
-  const visibleItems = [];
-  for (let i = 0; i < itemsToShow; i++) {
-    visibleItems.push(servicesData[(startIndex + i) % total]);
-  }
+  const visibleItems = useMemo(() => {
+    const items = [];
+    for (let i = 0; i < itemsToShow; i++) {
+      items.push(servicesData[(startIndex + i) % total]);
+    }
+    return items;
+  }, [startIndex, itemsToShow, total]);
 
   const handleCardClick = (service) => {
     if (onServiceClick) {

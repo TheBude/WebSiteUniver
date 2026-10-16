@@ -52,6 +52,10 @@ export default function Footer({ language = 'uz', onNavigate }) {
                   src={logoSrc}
                   alt="SamDU Gerbi"
                   className="w-full h-full object-contain"
+                  loading="lazy"
+                  decoding="async"
+                  width="56"
+                  height="56"
                   onError={(e) => {
                     e.currentTarget.style.display = 'none';
                   }}

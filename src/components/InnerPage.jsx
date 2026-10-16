@@ -106,6 +106,8 @@ export default function InnerPage({ pageIdentifier, language = 'uz', onBack, onN
             src={page.image}
             alt={page.title}
             className="samdu-page-banner-img"
+            loading="lazy"
+            decoding="async"
           />
           <div className="samdu-page-banner-shade" />
           <div className="samdu-page-banner-tag">

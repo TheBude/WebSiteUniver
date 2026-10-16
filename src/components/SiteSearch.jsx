@@ -1,4 +1,4 @@
-import { useEffect, useId, useRef, useState } from 'react';
+import { useEffect, useId, useMemo, useRef, useState } from 'react';
 import { translate } from '../i18n';
 import { getSearchCharacterCount, getSiteSearchResults } from '../siteSearchIndex';
 import './SiteSearch.css';
@@ -12,7 +12,9 @@ export default function SiteSearch({ language, placement = 'navbar', expanded = 
   const resultsId = useId();
   const isSidebar = placement === 'sidebar';
   const characterCount = getSearchCharacterCount(query);
-  const results = characterCount >= 2 ? getSiteSearchResults(query, language) : [];
+  const results = useMemo(() => {
+    return characterCount >= 2 ? getSiteSearchResults(query, language) : [];
+  }, [characterCount, query, language]);
 
   useEffect(() => {
     if (!isOpen) return undefined;

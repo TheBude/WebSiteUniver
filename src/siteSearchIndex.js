@@ -214,9 +214,12 @@ function addNavigationEntries(items, breadcrumb, language, entries) {
   }
 }
 
-export function getSiteSearchResults(query, language = 'uz') {
-  const normalizedQuery = normalizeSearchText(query);
-  if (getSearchCharacterCount(query) < 2) return [];
+const entriesCache = new Map();
+
+function getLanguageEntries(language) {
+  if (entriesCache.has(language)) {
+    return entriesCache.get(language);
+  }
 
   const entries = [];
 
@@ -301,6 +304,16 @@ export function getSiteSearchResults(query, language = 'uz') {
       targetHash: 'Unversitet',
     }, language),
   );
+
+  entriesCache.set(language, entries);
+  return entries;
+}
+
+export function getSiteSearchResults(query, language = 'uz') {
+  const normalizedQuery = normalizeSearchText(query);
+  if (getSearchCharacterCount(query) < 2) return [];
+
+  const entries = getLanguageEntries(language);
 
   const matches = entries
     .map((entry) => {
