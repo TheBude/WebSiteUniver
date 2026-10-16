@@ -548,3 +548,177 @@
     max-height: 540px;
   }
 }
+
+/* ========================================================
+   Mukammallashtirilgan AI Funksiyalari (NLP v2.0, TTS, STT)
+   ======================================================== */
+
+.samdu-chat-status-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 11px;
+  color: #93c5fd;
+  margin-top: 2px;
+}
+
+.samdu-chat-status-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background-color: #10b981;
+  box-shadow: 0 0 8px #10b981;
+  animation: pulseDot 2s infinite ease-in-out;
+}
+
+@keyframes pulseDot {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.5; transform: scale(0.85); }
+}
+
+.samdu-chat-formatted-body {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.samdu-chat-para {
+  margin: 0;
+  line-height: 1.55;
+  font-size: 13.5px;
+}
+
+.samdu-chat-para.is-bullet {
+  padding-left: 6px;
+  position: relative;
+}
+
+.samdu-chat-strong {
+  font-weight: 700;
+  color: #1e3a8a;
+}
+
+:root.dark-mode .samdu-chat-strong {
+  color: #93c5fd;
+}
+
+:root.vision-mode .samdu-chat-strong {
+  color: #ffeb3b;
+}
+
+.samdu-chat-spacer {
+  height: 6px;
+}
+
+.samdu-chat-msg-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 8px;
+  padding-top: 6px;
+  border-top: 1px solid rgba(0, 0, 0, 0.06);
+}
+
+:root.dark-mode .samdu-chat-msg-actions {
+  border-top-color: rgba(255, 255, 255, 0.08);
+}
+
+:root.vision-mode .samdu-chat-msg-actions {
+  border-top-color: #ffeb3b;
+}
+
+.samdu-chat-action-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 3px 7px;
+  border-radius: 6px;
+  font-size: 11px;
+  font-weight: 600;
+  background: rgba(0, 0, 0, 0.04);
+  color: #475569;
+  border: none;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.samdu-chat-action-btn:hover {
+  background: rgba(37, 99, 235, 0.1);
+  color: #2563eb;
+}
+
+.samdu-chat-action-btn.is-active {
+  background: #2563eb;
+  color: #ffffff;
+}
+
+:root.dark-mode .samdu-chat-action-btn {
+  background: rgba(255, 255, 255, 0.06);
+  color: #94a3b8;
+}
+
+:root.dark-mode .samdu-chat-action-btn:hover {
+  background: rgba(56, 189, 248, 0.15);
+  color: #38bdf8;
+}
+
+:root.vision-mode .samdu-chat-action-btn {
+  background: #000;
+  border: 1px solid #ffeb3b;
+  color: #ffeb3b;
+}
+
+.samdu-chat-timestamp {
+  margin-left: auto;
+  font-size: 10px;
+  color: #94a3b8;
+}
+
+.samdu-chat-mic-btn {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: transparent;
+  border: 1px solid rgba(0, 0, 0, 0.1);
+  color: #64748b;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  flex-shrink: 0;
+}
+
+.samdu-chat-mic-btn:hover {
+  background: rgba(37, 99, 235, 0.08);
+  color: #2563eb;
+  border-color: #2563eb;
+}
+
+.samdu-chat-mic-btn.is-listening {
+  background: #ef4444;
+  color: #ffffff;
+  border-color: #dc2626;
+  animation: micPulse 1.2s infinite ease-in-out;
+}
+
+@keyframes micPulse {
+  0%, 100% { transform: scale(1); box-shadow: 0 0 0 0 rgba(239, 68, 68, 0.7); }
+  50% { transform: scale(1.1); box-shadow: 0 0 0 8px rgba(239, 68, 68, 0); }
+}
+
+:root.dark-mode .samdu-chat-mic-btn {
+  border-color: rgba(255, 255, 255, 0.12);
+  color: #94a3b8;
+}
+
+:root.dark-mode .samdu-chat-mic-btn:hover {
+  background: rgba(56, 189, 248, 0.15);
+  color: #38bdf8;
+  border-color: #38bdf8;
+}
+
+:root.vision-mode .samdu-chat-mic-btn {
+  border: 2px solid #ffeb3b;
+  color: #ffeb3b;
+}

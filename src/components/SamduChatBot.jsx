@@ -3,6 +3,16 @@ import { translate } from '../i18n';
 import { getChatBotAnswer, quickPromptChips } from '../utils/samduChatEngine';
 import './SamduChatBot.css';
 
+/**
+ * SamDU AI Maslahatchi — Mukammallashtirilgan Sun'iy Intellekt Chatbot (v2.0).
+ * Imkoniyatlar:
+ * 1. 16 ta chuqur bilimlar to'plami (Qabul, Fakultetlar, Stipendiyalar, Manzil, HEMIS va h.k.)
+ * 2. Markdown va ro'yxatlarni chiroyli formatlash
+ * 3. Matnni ovozli o'qish (Text-to-Speech / Tinglash)
+ * 4. Ovozli savol berish (Speech-to-Text / Mikrofon)
+ * 5. Javoblardan nusxa olish (Copy to clipboard)
+ * 6. Interaktiv deep-linklar va kontekstli taklif chiplari
+ */
 export default function SamduChatBot({ language = 'uz', onNavigate }) {
   const t = (key) => translate(key, language);
 
@@ -10,9 +20,13 @@ export default function SamduChatBot({ language = 'uz', onNavigate }) {
   const [showGreeting, setShowGreeting] = useState(true);
   const [input, setInput] = useState('');
   const [isTyping, setIsTyping] = useState(false);
+  const [isListening, setIsListening] = useState(false);
+  const [speakingMsgId, setSpeakingMsgId] = useState(null);
+  const [copiedMsgId, setCopiedMsgId] = useState(null);
 
   const messagesEndRef = useRef(null);
   const inputRef = useRef(null);
+  const recognitionRef = useRef(null);
 
   // Dastlabki salomlashuv xabari
   const initialBotMessage = {
@@ -55,6 +69,11 @@ export default function SamduChatBot({ language = 'uz', onNavigate }) {
       setTimeout(() => {
         inputRef.current?.focus();
       }, 150);
+    } else {
+      if (typeof window !== 'undefined' && 'speechSynthesis' in window) {
+        window.speechSynthesis.cancel();
+      }
+      setSpeakingMsgId(null);
     }
   }, [isOpen]);
 
@@ -87,7 +106,7 @@ export default function SamduChatBot({ language = 'uz', onNavigate }) {
 
       setMessages((prev) => [...prev, botMsg]);
       setIsTyping(false);
-    }, 450);
+    }, 420);
   };
 
   const handleSubmit = (e) => {
@@ -103,12 +122,16 @@ export default function SamduChatBot({ language = 'uz', onNavigate }) {
       window.scrollTo({ top: 0, behavior: 'smooth' });
     }
     // Mobil qurilmada chatni avtomatik kichraytirish
-    if (window.innerWidth < 640) {
+    if (typeof window !== 'undefined' && window.innerWidth < 640) {
       setIsOpen(false);
     }
   };
 
   const handleResetChat = () => {
+    if (typeof window !== 'undefined' && 'speechSynthesis' in window) {
+      window.speechSynthesis.cancel();
+    }
+    setSpeakingMsgId(null);
     setMessages([{
       id: 'welcome-' + Date.now(),
       sender: 'bot',
@@ -116,6 +139,120 @@ export default function SamduChatBot({ language = 'uz', onNavigate }) {
       suggestions: quickPromptChips[language] || quickPromptChips.uz,
       timestamp: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }),
     }]);
+  };
+
+  // Ovozli tinglash (Text-to-Speech)
+  const handleToggleSpeak = (msgId, text) => {
+    if (typeof window === 'undefined' || !('speechSynthesis' in window)) return;
+
+    if (speakingMsgId === msgId) {
+      window.speechSynthesis.cancel();
+      setSpeakingMsgId(null);
+      return;
+    }
+
+    window.speechSynthesis.cancel();
+    const cleanText = text.replace(/[*#•]/g, '').trim();
+    const utterance = new SpeechSynthesisUtterance(cleanText);
+    utterance.lang = language === 'ru' ? 'ru-RU' : language === 'en' ? 'en-US' : 'uz-UZ';
+    utterance.rate = 1.0;
+
+    utterance.onend = () => setSpeakingMsgId(null);
+    utterance.onerror = () => setSpeakingMsgId(null);
+
+    setSpeakingMsgId(msgId);
+    window.speechSynthesis.speak(utterance);
+  };
+
+  // Matndan nusxa olish (Copy to clipboard)
+  const handleCopyMessage = (msgId, text) => {
+    const cleanText = text.replace(/\*\*/g, '');
+    if (navigator?.clipboard?.writeText) {
+      navigator.clipboard.writeText(cleanText).then(() => {
+        setCopiedMsgId(msgId);
+        setTimeout(() => setCopiedMsgId(null), 2000);
+      }).catch(() => {});
+    }
+  };
+
+  // Ovozli savol berish (Speech-to-Text)
+  const handleToggleVoiceInput = () => {
+    if (typeof window === 'undefined') return;
+    const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+
+    if (!SpeechRecognition) {
+      alert(t('Brauzeringiz ovozli kiritishni qo‘llab-quvvatlamaydi'));
+      return;
+    }
+
+    if (isListening) {
+      recognitionRef.current?.stop();
+      setIsListening(false);
+      return;
+    }
+
+    try {
+      const recognition = new SpeechRecognition();
+      recognition.lang = language === 'ru' ? 'ru-RU' : language === 'en' ? 'en-US' : 'uz-UZ';
+      recognition.continuous = false;
+      recognition.interimResults = false;
+
+      recognition.onstart = () => setIsListening(true);
+      recognition.onend = () => setIsListening(false);
+      recognition.onerror = () => setIsListening(false);
+      recognition.onresult = (event) => {
+        const transcript = event.results[0]?.[0]?.transcript;
+        if (transcript) {
+          setInput(transcript);
+          handleSendMessage(transcript);
+        }
+        setIsListening(false);
+      };
+
+      recognitionRef.current = recognition;
+      recognition.start();
+    } catch {
+      setIsListening(false);
+    }
+  };
+
+  // Xabar matnini formatlash
+  const renderMessageContent = (text, isBot) => {
+    if (!text) return null;
+    if (!isBot) return <p className="samdu-chat-text-plain">{text}</p>;
+
+    const lines = text.split('\n');
+
+    return (
+      <div className="samdu-chat-formatted-body">
+        {lines.map((line, idx) => {
+          if (!line.trim()) {
+            return <div key={idx} className="samdu-chat-spacer" />;
+          }
+
+          // **matn** ni ajratib olish
+          const parts = line.split(/(\*\*.*?\*\*)/g);
+          const renderedLine = parts.map((part, pIdx) => {
+            if (part.startsWith('**') && part.endsWith('**')) {
+              return (
+                <strong key={pIdx} className="samdu-chat-strong">
+                  {part.slice(2, -2)}
+                </strong>
+              );
+            }
+            return part;
+          });
+
+          const isBullet = line.trim().startsWith('•') || line.trim().startsWith('-');
+
+          return (
+            <p key={idx} className={`samdu-chat-para ${isBullet ? 'is-bullet' : ''}`}>
+              {renderedLine}
+            </p>
+          );
+        })}
+      </div>
+    );
   };
 
   return (
@@ -191,7 +328,10 @@ export default function SamduChatBot({ language = 'uz', onNavigate }) {
               </div>
               <div className="samdu-chat-title-box">
                 <h3 id="samdu-chat-title">{t('SamDU AI Maslahatchi')}</h3>
-                <p>{t('Onlayn yordamchi')}</p>
+                <div className="samdu-chat-status-pill">
+                  <span className="samdu-chat-status-dot" />
+                  <span>{t('Onlayn yordamchi')} (NLP v2.0)</span>
+                </div>
               </div>
             </div>
 
@@ -234,7 +374,60 @@ export default function SamduChatBot({ language = 'uz', onNavigate }) {
                 className={`samdu-chat-msg ${msg.sender === 'user' ? 'is-user' : 'is-bot'}`}
               >
                 <div className="samdu-chat-bubble">
-                  {msg.text}
+                  {renderMessageContent(msg.text, msg.sender === 'bot')}
+
+                  {/* Bot javoblariga qo'shimcha tezkor asboblar (Ovozli o'qish, Nusxa olish) */}
+                  {msg.sender === 'bot' && (
+                    <div className="samdu-chat-msg-actions">
+                      <button
+                        type="button"
+                        className={`samdu-chat-action-btn ${speakingMsgId === msg.id ? 'is-active' : ''}`}
+                        onClick={() => handleToggleSpeak(msg.id, msg.text)}
+                        title={speakingMsgId === msg.id ? "To'xtatish" : "Ovozli tinglash"}
+                        aria-label="Ovozli tinglash"
+                      >
+                        {speakingMsgId === msg.id ? (
+                          <svg viewBox="0 0 24 24" fill="currentColor" width="13" height="13">
+                            <rect x="6" y="4" width="4" height="16" />
+                            <rect x="14" y="4" width="4" height="16" />
+                          </svg>
+                        ) : (
+                          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" width="13" height="13">
+                            <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5" />
+                            <path d="M19.07 4.93a10 10 0 0 1 0 14.14M15.54 8.46a5 5 0 0 1 0 7.07" />
+                          </svg>
+                        )}
+                        <span>{speakingMsgId === msg.id ? "To'xtatish" : "Tinglash"}</span>
+                      </button>
+
+                      <button
+                        type="button"
+                        className="samdu-chat-action-btn"
+                        onClick={() => handleCopyMessage(msg.id, msg.text)}
+                        title="Nusxa olish"
+                        aria-label="Nusxa olish"
+                      >
+                        {copiedMsgId === msg.id ? (
+                          <>
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" width="13" height="13" className="text-emerald-500">
+                              <polyline points="20 6 9 17 4 12" />
+                            </svg>
+                            <span className="text-emerald-500 font-bold">Nusxalandi</span>
+                          </>
+                        ) : (
+                          <>
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" width="13" height="13">
+                              <rect x="9" y="9" width="13" height="13" rx="2" />
+                              <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1" />
+                            </svg>
+                            <span>Nusxa olish</span>
+                          </>
+                        )}
+                      </button>
+
+                      <span className="samdu-chat-timestamp">{msg.timestamp}</span>
+                    </div>
+                  )}
                 </div>
 
                 {/* Deep link tugmasi */}
@@ -310,6 +503,23 @@ export default function SamduChatBot({ language = 'uz', onNavigate }) {
               onChange={(e) => setInput(e.target.value)}
               disabled={isTyping}
             />
+
+            {/* Ovozli qidiruv tugmasi (Mikrofon) */}
+            <button
+              type="button"
+              className={`samdu-chat-mic-btn ${isListening ? 'is-listening' : ''}`}
+              onClick={handleToggleVoiceInput}
+              title={isListening ? "Tinglanmoqda..." : "Ovoz orqali so'rash"}
+              aria-label="Ovoz orqali so'rash"
+            >
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" width="16" height="16">
+                <path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z" />
+                <path d="M19 10v2a7 7 0 0 1-14 0v-2" />
+                <line x1="12" y1="19" x2="12" y2="23" />
+                <line x1="8" y1="23" x2="16" y2="23" />
+              </svg>
+            </button>
+
             <button
               type="submit"
               className="samdu-chat-send-btn"
