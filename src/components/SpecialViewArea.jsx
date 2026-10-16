@@ -93,7 +93,7 @@ export default function SpecialViewArea({
     return (
       <aside
         aria-label={t('Maxsus imkoniyatlar')}
-        className="spc-panel-preserve fixed top-20 right-4 z-40 animate-fade-in sm:top-24"
+        className="spc-panel-preserve samdu-special-view-reopen fixed top-20 right-4 z-40 animate-fade-in sm:top-24"
       >
         <button
           type="button"

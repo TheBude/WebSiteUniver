@@ -199,9 +199,43 @@ export default function ScreenVoiceReader({
       }, 200);
     };
 
-    // Sichqoncha oborilganda va klaviatura Tab bilan fokus qilinganda
+    // Mobil sensorli ekranlar (Smartfonlar) uchun Touch-Exploration
+    const handleTouchExplore = (event) => {
+      if (!event.touches || event.touches.length === 0) return;
+      const touch = event.touches[0];
+      if (typeof document.elementFromPoint !== 'function') return;
+      const target = document.elementFromPoint(touch.clientX, touch.clientY);
+      if (!target || !(target instanceof HTMLElement)) return;
+
+      if (target.closest('.samdu-screen-reader-hud') || target.closest('.samdu-chat-window')) return;
+
+      const semanticText = extractSemanticText(target);
+      if (!semanticText) return;
+
+      const highlightTarget =
+        target.closest('a, button, [role="button"], h1, h2, h3, h4, h5, h6, p, li, img') || target;
+
+      if (lastElementRef.current && lastElementRef.current !== highlightTarget) {
+        lastElementRef.current.classList.remove('samdu-screen-reader-target');
+      }
+
+      highlightTarget.classList.add('samdu-screen-reader-target');
+      lastElementRef.current = highlightTarget;
+
+      if (timerRef.current) {
+        clearTimeout(timerRef.current);
+      }
+
+      timerRef.current = setTimeout(() => {
+        speakText(semanticText);
+      }, 160);
+    };
+
+    // Sichqoncha oborilganda, klaviatura Tab bilan va smartfonda barmoq tekkanda
     document.addEventListener('mouseover', handleInspectElement, { passive: true });
     document.addEventListener('focusin', handleInspectElement, { passive: true });
+    document.addEventListener('touchmove', handleTouchExplore, { passive: true });
+    document.addEventListener('touchstart', handleTouchExplore, { passive: true });
 
     // Klaviaturadan tezkor boshqarish: Esc - to'xtatish, Alt+V - yoqish/o'chirish
     const handleKeyDown = (e) => {
@@ -217,6 +251,8 @@ export default function ScreenVoiceReader({
     return () => {
       document.removeEventListener('mouseover', handleInspectElement);
       document.removeEventListener('focusin', handleInspectElement);
+      document.removeEventListener('touchmove', handleTouchExplore);
+      document.removeEventListener('touchstart', handleTouchExplore);
       window.removeEventListener('keydown', handleKeyDown);
       if (timerRef.current) clearTimeout(timerRef.current);
       if (lastElementRef.current) {

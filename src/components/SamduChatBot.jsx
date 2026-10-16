@@ -501,6 +501,11 @@ export default function SamduChatBot({ language = 'uz', onNavigate }) {
               placeholder={t('Savolingizni yozing...')}
               value={input}
               onChange={(e) => setInput(e.target.value)}
+              onFocus={() => {
+                setTimeout(() => {
+                  messagesEndRef.current?.scrollIntoView({ behavior: 'smooth' });
+                }, 300);
+              }}
               disabled={isTyping}
             />
 
