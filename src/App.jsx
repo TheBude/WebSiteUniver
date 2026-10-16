@@ -224,7 +224,7 @@ export default function App() {
 
             {/* 7. Texnologik imkoniyatlar */}
             <ScrollReveal animation="fade-up">
-              <TechCapabilities language={language} />
+              <TechCapabilities language={language} onNavigate={handleNavigate} />
             </ScrollReveal>
           </>
         ) : (

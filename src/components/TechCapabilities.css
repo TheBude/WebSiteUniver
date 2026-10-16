@@ -1,72 +1,46 @@
 /* ========================================================
-   SamDU Texnologik Imkoniyatlar (Tech Capabilities) Stillari
+   SamDU Texnologik Imkoniyatlar va Afzalliklar Stillari
+   UsefulLinks, QuickServices va UniversityStats bilan 100% uyg'unlashgan
    Yorug', Tungi (Dark) va Ko'zi ojizlar (Vision Mode) rejimlari
    ======================================================== */
 
 .samdu-tech-section {
   width: 100%;
-  margin: 2.5rem 0 3.5rem 0;
+  margin: 3.5rem 0 4.5rem 0;
   content-visibility: auto;
-  contain-intrinsic-size: 1px 480px;
+  contain-intrinsic-size: 1px 450px;
 }
 
-.samdu-tech-container {
-  background: radial-gradient(circle at 50% 0%, #152c5b 0%, #0c1a38 60%, #081226 100%);
-  border: 1px solid rgba(255, 255, 255, 0.12);
-  box-shadow: 0 20px 45px -10px rgba(11, 25, 59, 0.5);
-  border-radius: 1.5rem;
-  padding: 2.5rem 1.5rem;
-  position: relative;
-  overflow: hidden;
-}
-
-@media (min-width: 640px) {
-  .samdu-tech-container {
-    padding: 3rem 2rem;
-    border-radius: 2rem;
-  }
-}
-
-@media (min-width: 1024px) {
-  .samdu-tech-container {
-    padding: 3.5rem 3rem;
-  }
-}
-
-/* Fon nuri effekti */
-.samdu-tech-container::before {
-  content: '';
-  position: absolute;
-  top: -20%;
-  left: 50%;
-  transform: translateX(-50%);
-  width: 65%;
-  height: 40%;
-  background: radial-gradient(ellipse at center, rgba(56, 189, 248, 0.18), transparent 70%);
-  pointer-events: none;
-}
-
-/* Card stillari */
+/* Karta stillari (UsefulLinks kartalari uslubida) */
 .samdu-tech-card {
-  background: #ffffff;
-  color: #0f172a;
+  background: rgba(255, 255, 255, 0.95);
+  border: 1.5px solid #e2e8f0;
   border-radius: 1.25rem;
   padding: 1.5rem;
-  box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.25);
-  border: 1.5px solid rgba(255, 255, 255, 0.6);
-  transition: transform 0.28s cubic-bezier(0.16, 1, 0.3, 1),
-              box-shadow 0.28s cubic-bezier(0.16, 1, 0.3, 1),
-              border-color 0.28s ease;
+  box-shadow: 0 4px 16px -2px rgba(15, 23, 42, 0.05);
+  transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1),
+              box-shadow 0.3s cubic-bezier(0.16, 1, 0.3, 1),
+              border-color 0.3s ease,
+              background-color 0.3s ease;
   display: flex;
   flex-direction: column;
+  position: relative;
+  outline: none;
 }
 
-.samdu-tech-card:hover {
+.samdu-tech-card:hover,
+.samdu-tech-card:focus-visible {
   transform: translateY(-6px);
-  box-shadow: 0 20px 35px -8px rgba(0, 0, 0, 0.35);
-  border-color: rgba(56, 189, 248, 0.6);
+  background: #ffffff;
+  border-color: #38bdf8;
+  box-shadow: 0 18px 36px -4px rgba(37, 99, 235, 0.16);
 }
 
+.samdu-tech-card:focus-visible {
+  ring: 2px solid #38bdf8;
+}
+
+/* Ikonka konteyneri */
 .samdu-tech-icon-wrap {
   width: 3.25rem;
   height: 3.25rem;
@@ -77,79 +51,123 @@
   color: #ffffff;
   margin-bottom: 1.15rem;
   flex-shrink: 0;
-  box-shadow: 0 6px 14px -3px rgba(0, 0, 0, 0.2);
-  transition: transform 0.25s ease;
+  box-shadow: 0 8px 18px -4px rgba(0, 0, 0, 0.18);
+  transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 .samdu-tech-card:hover .samdu-tech-icon-wrap {
-  transform: scale(1.08);
+  transform: scale(1.12) rotate(2deg);
 }
 
+/* Sarlavha */
 .samdu-tech-card-title {
   font-size: 1.0625rem;
-  font-weight: 700;
+  font-weight: 800;
   color: #0f172a;
   margin-bottom: 0.5rem;
   line-height: 1.35;
+  transition: color 0.25s ease;
 }
 
+.samdu-tech-card:hover .samdu-tech-card-title {
+  color: #2563eb;
+}
+
+/* Tavsif */
 .samdu-tech-card-desc {
   font-size: 0.8125rem;
-  line-height: 1.55;
+  line-height: 1.6;
   color: #475569;
   flex-grow: 1;
+}
+
+/* Pastki interaktiv harakat paneli */
+.samdu-tech-card-action {
+  margin-top: 1.25rem;
+  padding-top: 0.875rem;
+  border-top: 1px solid #f1f5f9;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: #2563eb;
+  transition: color 0.25s ease;
+}
+
+.samdu-tech-card:hover .samdu-tech-card-action {
+  color: #1d4ed8;
+}
+
+.samdu-tech-action-arrow {
+  width: 1rem;
+  height: 1rem;
+  transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.samdu-tech-card:hover .samdu-tech-action-arrow {
+  transform: translateX(4px);
 }
 
 /* ----------------------------------------------------
    TUNGI REJIM (DARK MODE)
    ---------------------------------------------------- */
-:root.dark-mode .samdu-tech-container,
-:root.dark .samdu-tech-container {
-  background: radial-gradient(circle at 50% 0%, #0d1e3d 0%, #081329 60%, #050b18 100%);
-  border-color: rgba(255, 255, 255, 0.1);
-  box-shadow: 0 20px 45px -10px rgba(0, 0, 0, 0.7);
-}
-
 :root.dark-mode .samdu-tech-card,
 :root.dark .samdu-tech-card {
-  background: rgba(15, 29, 56, 0.85);
-  backdrop-filter: blur(8px);
-  border-color: rgba(255, 255, 255, 0.08);
-  color: #f8fafc;
-  box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.5);
+  background: #0f1d38 !important;
+  border-color: rgba(255, 255, 255, 0.1) !important;
+  box-shadow: 0 4px 20px -2px rgba(0, 0, 0, 0.4);
 }
 
 :root.dark-mode .samdu-tech-card:hover,
-:root.dark .samdu-tech-card:hover {
-  background: rgba(21, 39, 77, 0.95);
-  border-color: rgba(56, 189, 248, 0.5);
-  box-shadow: 0 20px 35px -8px rgba(0, 0, 0, 0.6);
+:root.dark .samdu-tech-card:hover,
+:root.dark-mode .samdu-tech-card:focus-visible,
+:root.dark .samdu-tech-card:focus-visible {
+  background: #15274d !important;
+  border-color: #38bdf8 !important;
+  box-shadow: 0 18px 36px -4px rgba(56, 189, 248, 0.22) !important;
 }
 
 :root.dark-mode .samdu-tech-card-title,
 :root.dark .samdu-tech-card-title {
-  color: #ffffff;
+  color: #ffffff !important;
+}
+
+:root.dark-mode .samdu-tech-card:hover .samdu-tech-card-title,
+:root.dark .samdu-tech-card:hover .samdu-tech-card-title {
+  color: #38bdf8 !important;
 }
 
 :root.dark-mode .samdu-tech-card-desc,
 :root.dark .samdu-tech-card-desc {
-  color: #94a3b8;
+  color: #94a3b8 !important;
+}
+
+:root.dark-mode .samdu-tech-card-action,
+:root.dark .samdu-tech-card-action {
+  border-top-color: rgba(255, 255, 255, 0.08) !important;
+  color: #38bdf8 !important;
+}
+
+:root.dark-mode .samdu-tech-card:hover .samdu-tech-card-action,
+:root.dark .samdu-tech-card:hover .samdu-tech-card-action {
+  color: #7dd3fc !important;
 }
 
 /* ----------------------------------------------------
    KO'ZI OJIZLAR UCHUN MAXSUS REJIM (VISION MODE)
    ---------------------------------------------------- */
-:root.vision-mode .samdu-tech-container {
-  background: #000000 !important;
-  border: 2px solid #ffeb3b !important;
-  box-shadow: none !important;
-}
-
 :root.vision-mode .samdu-tech-card {
   background: #000000 !important;
   border: 2px solid #ffeb3b !important;
   color: #ffffff !important;
   box-shadow: none !important;
+}
+
+:root.vision-mode .samdu-tech-badge {
+  border-color: #ffeb3b !important;
+  color: #ffeb3b !important;
+  background: #000 !important;
 }
 
 :root.vision-mode .samdu-tech-card-title {
@@ -160,6 +178,11 @@
 :root.vision-mode .samdu-tech-card-desc {
   color: #ffffff !important;
   font-size: 0.95em !important;
+}
+
+:root.vision-mode .samdu-tech-card-action {
+  border-top-color: #ffeb3b !important;
+  color: #ffeb3b !important;
 }
 
 :root.vision-mode .samdu-tech-icon-wrap {

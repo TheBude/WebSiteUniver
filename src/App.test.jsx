@@ -734,22 +734,22 @@ describe('UsefulLinks component', () => {
 });
 
 describe('TechCapabilities component', () => {
-  it('renders section title, subtitle, and all 8 capability cards', () => {
+  it('renders section title, subtitle, and all 8 capability cards for SamDU platform', () => {
     render(<App />);
 
-    // Sarlavha va tavsif
-    expect(screen.getByRole('heading', { level: 2, name: 'Texnologik imkoniyatlar' })).toBeInTheDocument();
-    expect(screen.getByText(/Saytning xavfsizligi, yuklanish tezligi va qidiruv tizimlarida/i)).toBeInTheDocument();
+    // Sarlavha va badge
+    expect(screen.getByText('PORTALNING ILG‘OR AFZALLIKLARI')).toBeInTheDocument();
+    expect(screen.getByRole('heading', { level: 2, name: 'Texnologik imkoniyatlar va afzalliklar' })).toBeInTheDocument();
 
-    // 8 ta texnologik karta sarlavhalari
-    expect(screen.getByText('Yuqori xavfsizlik')).toBeInTheDocument();
-    expect(screen.getByText('O‘ta tez yuklanish (SSR)')).toBeInTheDocument();
-    expect(screen.getByText('SEO optimizatsiya')).toBeInTheDocument();
-    expect(screen.getByText(/Kuchli ma'lumotlar bazasi/i)).toBeInTheDocument();
-    expect(screen.getByText('To‘liq moslashuvchanlik')).toBeInTheDocument();
-    expect(screen.getByText('Dinamik axborot paneli')).toBeInTheDocument();
-    expect(screen.getByText('Tezlik optimizatsiyasi')).toBeInTheDocument();
-    expect(screen.getByText('Xavfsiz boshqaruv')).toBeInTheDocument();
+    // 8 ta SamDU haqiqiy afzalliklari kartalari
+    expect(screen.getAllByText('SamDU AI Maslahatchi').length).toBeGreaterThan(0);
+    expect(screen.getByText('Maxsus imkoniyatlar rejimi')).toBeInTheDocument();
+    expect(screen.getByText('Interaktiv SamDU xaritasi')).toBeInTheDocument();
+    expect(screen.getByText('4 ta to‘liq rasmiy til')).toBeInTheDocument();
+    expect(screen.getByText('Aqlli ichki qidiruv')).toBeInTheDocument();
+    expect(screen.getByText('HEMIS va tezkor xizmatlar')).toBeInTheDocument();
+    expect(screen.getByText('Stipendiya kalkulyatori')).toBeInTheDocument();
+    expect(screen.getByText('Tezyurar SPA va optimallashuv')).toBeInTheDocument();
   });
 });
 
