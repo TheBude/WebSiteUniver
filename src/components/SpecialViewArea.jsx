@@ -26,6 +26,11 @@ export default function SpecialViewArea({
   hideImages = false,
   onToggleHideImages,
   onReset,
+  isVoiceReaderActive = false,
+  onToggleVoiceReader,
+  voiceReaderRate = 1.0,
+  onChangeVoiceReaderRate,
+  onTestVoiceReader,
 }) {
   if (!isOpen && !isVisionMode) {
     return null;
@@ -382,6 +387,94 @@ export default function SpecialViewArea({
                 {t('Maxsus rejimni o‘chirish')}
               </button>
             </div>
+          </div>
+        </div>
+
+        {/* 5. OVOZLI JO'RLIK (SUXANDON) - nuu.uz va gov.uz uslubidagi Screen Reader bloki */}
+        <div className="mt-3.5 rounded-xl border border-sky-400/30 bg-sky-950/40 p-3 sm:p-3.5 flex flex-col md:flex-row items-start md:items-center justify-between gap-3 shadow-inner">
+          <div className="flex items-center gap-3">
+            <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-sky-500/20 text-sky-300 border border-sky-400/30">
+              <svg className="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth="2">
+                <path strokeLinecap="round" strokeLinejoin="round" d="M19 11a7 7 0 01-7 7m0 0a7 7 0 01-7-7m7 7v4m0 0H8m4 0h4m-4-8a3 3 0 100-6 3 3 0 000 6z" />
+              </svg>
+            </div>
+            <div>
+              <div className="flex items-center gap-2">
+                <span className="text-xs font-bold uppercase tracking-wider text-white">
+                  {t('Ovozli jo‘rlik (Suxandon)')}
+                </span>
+                <span className={`inline-flex items-center gap-1 rounded-full px-2 py-0.5 text-[10px] font-bold ${
+                  isVoiceReaderActive
+                    ? 'bg-emerald-500/20 text-emerald-300 border border-emerald-400/30'
+                    : 'bg-slate-700/40 text-slate-400 border border-slate-600/30'
+                }`}>
+                  <span className={`h-1.5 w-1.5 rounded-full ${isVoiceReaderActive ? 'bg-emerald-400 animate-pulse' : 'bg-slate-400'}`} />
+                  {isVoiceReaderActive ? t('Faol') : t('Nofaol')}
+                </span>
+              </div>
+              <p className="text-[11.5px] text-slate-300 mt-0.5">
+                {t('Mishkani matn ustiga olib borganingizda uni avtomatik o‘qib beradi')}
+              </p>
+            </div>
+          </div>
+
+          <div className="flex flex-wrap items-center gap-2 w-full md:w-auto justify-end">
+            {/* Tezlik tugmalari */}
+            <div className="flex items-center gap-1 bg-white/5 border border-white/10 rounded-lg p-0.5">
+              <span className="text-[11px] text-slate-300 px-2 font-medium">
+                {t('Suxandon tezligi')}:
+              </span>
+              {[
+                { val: 0.8, lbl: '0.8x' },
+                { val: 1.0, lbl: '1.0x' },
+                { val: 1.25, lbl: '1.25x' },
+              ].map((preset) => (
+                <button
+                  key={preset.val}
+                  type="button"
+                  onClick={() => onChangeVoiceReaderRate && onChangeVoiceReaderRate(preset.val)}
+                  className={`rounded px-2 py-1 text-xs font-semibold transition-all ${
+                    voiceReaderRate === preset.val
+                      ? 'bg-sky-500 text-white font-bold'
+                      : 'text-slate-300 hover:text-white'
+                  }`}
+                >
+                  {preset.lbl}
+                </button>
+              ))}
+            </div>
+
+            {/* Ovozni sinash (Test voice) */}
+            <button
+              type="button"
+              onClick={onTestVoiceReader}
+              className="flex items-center gap-1.5 rounded-lg border border-sky-400/40 bg-sky-500/20 px-3 py-1.5 text-xs font-semibold text-sky-200 transition-all hover:bg-sky-500/30 hover:text-white focus:outline-none focus:ring-2 focus:ring-amber-300"
+              title={t('Ovozni sinash')}
+            >
+              <svg className="h-3.5 w-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth="2">
+                <path strokeLinecap="round" strokeLinejoin="round" d="M14.752 11.168l-3.197-2.132A1 1 0 0010 9.87v4.263a1 1 0 001.555.832l3.197-2.132a1 1 0 000-1.664z" />
+                <path strokeLinecap="round" strokeLinejoin="round" d="M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+              </svg>
+              <span>{t('Ovozni sinash')}</span>
+            </button>
+
+            {/* Asosiy Yoqish/O'chirish tugmasi */}
+            <button
+              type="button"
+              onClick={onToggleVoiceReader}
+              className={`flex items-center gap-2 rounded-lg border px-3.5 py-1.5 text-xs font-bold transition-all focus:outline-none focus:ring-2 focus:ring-amber-300 ${
+                isVoiceReaderActive
+                  ? 'border-emerald-400 bg-emerald-500 text-slate-950 shadow-md shadow-emerald-500/20'
+                  : 'border-sky-400/60 bg-sky-500/30 text-white hover:bg-sky-500/40'
+              }`}
+              aria-label={isVoiceReaderActive ? t('Ovozli o‘qishni o‘chirish') : t('Ovozli o‘qishni yoqish')}
+              aria-pressed={isVoiceReaderActive}
+            >
+              <svg className="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth="2">
+                <path strokeLinecap="round" strokeLinejoin="round" d="M15.536 8.464a5 5 0 010 7.072m2.828-9.9a9 9 0 010 12.728M5.586 15H4a1 1 0 01-1-1v-4a1 1 0 011-1h1.586l4.707-4.707C10.923 3.663 12 4.109 12 5v14c0 .891-1.077 1.337-1.707.707L5.586 15z" />
+              </svg>
+              <span>{isVoiceReaderActive ? t('Ovozli o‘qishni o‘chirish') : t('Ovozli o‘qishni yoqish')}</span>
+            </button>
           </div>
         </div>
       </div>

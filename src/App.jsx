@@ -13,6 +13,7 @@ const InnerPage = React.lazy(() => import('./components/InnerPage'));
 import SamduFloatingLocationPill from './components/SamduFloatingLocationPill';
 import SamduChatBot from './components/SamduChatBot';
 import SpecialViewArea from './components/SpecialViewArea';
+import ScreenVoiceReader from './components/ScreenVoiceReader';
 import UsefulLinks from './components/UsefulLinks';
 import TechCapabilities from './components/TechCapabilities';
 import { translate } from './i18n';
@@ -37,6 +38,12 @@ export default function App() {
     return ['uz', 'qr', 'ru', 'en'].includes(savedLanguage) ? savedLanguage : 'uz';
   });
 
+  const [isVoiceReaderActive, setIsVoiceReaderActive] = useState(() => window.localStorage.getItem('samdu-voice-reader') === 'true');
+  const [voiceReaderRate, setVoiceReaderRate] = useState(() => {
+    const val = Number(window.localStorage.getItem('samdu-voice-rate'));
+    return Number.isFinite(val) && val > 0 ? val : 1.0;
+  });
+
   const handleToggleVisionMode = () => {
     setIsVisionMode((prev) => {
       const next = !prev;
@@ -45,11 +52,47 @@ export default function App() {
     });
   };
 
+  const handleToggleVoiceReader = () => {
+    setIsVoiceReaderActive((prev) => {
+      const next = !prev;
+      window.localStorage.setItem('samdu-voice-reader', String(next));
+      return next;
+    });
+  };
+
+  const handleChangeVoiceReaderRate = (newRate) => {
+    setVoiceReaderRate(newRate);
+    window.localStorage.setItem('samdu-voice-rate', String(newRate));
+  };
+
+  const handleTestVoiceReader = () => {
+    if (typeof window !== 'undefined' && 'speechSynthesis' in window) {
+      window.speechSynthesis.cancel();
+      const testPhrases = {
+        uz: 'Samarqand davlat universiteti rasmiy veb-saytiga xush kelibsiz! Ovozli suxandon faollashtirildi.',
+        qr: 'Samarqand mámleketlik universiteti rásmiy veb-saytına xosh kelipsiz! Dawıslı suxandon belsendilestirildi.',
+        ru: 'Добро пожаловать на официальный сайт Самаркандского государственного университета! Голосовой диктор активирован.',
+        en: 'Welcome to the official website of Samarkand State University! Voice screen narrator is active.',
+      };
+      const utterance = new SpeechSynthesisUtterance(testPhrases[language] || testPhrases.uz);
+      utterance.lang = language === 'ru' ? 'ru-RU' : language === 'en' ? 'en-US' : 'uz-UZ';
+      utterance.rate = voiceReaderRate;
+      window.speechSynthesis.speak(utterance);
+    }
+  };
+
   const handleResetVisionSettings = () => {
     setVisionAppearance('normal');
     setVisionFontScale(0);
     setVisionZoomScale(100);
     setVisionHideImages(false);
+    setIsVoiceReaderActive(false);
+    setVoiceReaderRate(1.0);
+    window.localStorage.setItem('samdu-voice-reader', 'false');
+    window.localStorage.setItem('samdu-voice-rate', '1');
+    if (typeof window !== 'undefined' && 'speechSynthesis' in window) {
+      window.speechSynthesis.cancel();
+    }
   };
 
   const [currentHash, setCurrentHash] = useState(() => {
@@ -161,6 +204,11 @@ export default function App() {
         hideImages={visionHideImages}
         onToggleHideImages={() => setVisionHideImages((prev) => !prev)}
         onReset={handleResetVisionSettings}
+        isVoiceReaderActive={isVoiceReaderActive}
+        onToggleVoiceReader={handleToggleVoiceReader}
+        voiceReaderRate={voiceReaderRate}
+        onChangeVoiceReaderRate={handleChangeVoiceReaderRate}
+        onTestVoiceReader={handleTestVoiceReader}
       />
 
       <HeaderBanner
@@ -258,6 +306,15 @@ export default function App() {
 
       {/* SamDU AI Maslahatchi ChatBot */}
       <SamduChatBot language={language} onNavigate={handleNavigate} />
+
+      {/* Ko'zi ojizlar uchun ovozli ekran suxandoni */}
+      <ScreenVoiceReader
+        language={language}
+        isActive={isVoiceReaderActive}
+        onToggle={handleToggleVoiceReader}
+        rate={voiceReaderRate}
+        onChangeRate={handleChangeVoiceReaderRate}
+      />
     </div>
   );
 }

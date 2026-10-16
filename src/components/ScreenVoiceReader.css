@@ -1,0 +1,290 @@
+/* ========================================================
+   SamDU Screen Voice Reader (Ko'rish qobiliyati cheklanganlar
+   uchun sichqoncha/kursor bo'yicha ovozli suxandon tizimi)
+   ======================================================== */
+
+/* Kursor tushgan elementni ravshan ajratib ko'rsatish (Target Highlight) */
+.samdu-screen-reader-target {
+  outline: 3px solid #38bdf8 !important;
+  outline-offset: 3px !important;
+  box-shadow: 0 0 18px rgba(56, 189, 248, 0.75), inset 0 0 10px rgba(56, 189, 248, 0.2) !important;
+  transition: outline 0.15s ease, box-shadow 0.15s ease !important;
+  border-radius: 4px !important;
+}
+
+:root.dark-mode .samdu-screen-reader-target {
+  outline-color: #60a5fa !important;
+  box-shadow: 0 0 20px rgba(96, 165, 250, 0.8), inset 0 0 12px rgba(96, 165, 250, 0.25) !important;
+}
+
+/* Maxsus imkoniyatlar (Vision mode) va Qorong'i invert rejimida yuqori kontrastli sariq */
+:root.vision-mode .samdu-screen-reader-target,
+html.spc-dark .samdu-screen-reader-target {
+  outline: 4px solid #ffeb3b !important;
+  outline-offset: 4px !important;
+  box-shadow: 0 0 24px rgba(255, 235, 59, 0.95), inset 0 0 14px rgba(255, 235, 59, 0.3) !important;
+}
+
+/* Ovozli Suxandon Suzuvchi Boshqaruv Paneli (Floating HUD) */
+.samdu-screen-reader-hud {
+  position: fixed;
+  bottom: 24px;
+  left: 24px;
+  z-index: 55;
+  max-width: 440px;
+  width: calc(100vw - 48px);
+  background: rgba(11, 21, 45, 0.94);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1.5px solid rgba(56, 189, 248, 0.4);
+  border-radius: 18px;
+  box-shadow: 0 16px 40px -8px rgba(0, 0, 0, 0.65), 0 0 24px rgba(56, 189, 248, 0.2);
+  padding: 12px 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  animation: hudSlideUp 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+  font-family: inherit;
+  color: #ffffff;
+}
+
+:root.dark-mode .samdu-screen-reader-hud {
+  background: rgba(7, 14, 30, 0.97);
+  border-color: rgba(96, 165, 250, 0.45);
+}
+
+:root.vision-mode .samdu-screen-reader-hud,
+html.spc-dark .samdu-screen-reader-hud {
+  background: #000000 !important;
+  border: 2.5px solid #ffeb3b !important;
+  box-shadow: 0 0 30px rgba(255, 235, 59, 0.35) !important;
+}
+
+@keyframes hudSlideUp {
+  from {
+    opacity: 0;
+    transform: translateY(24px) scale(0.95);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+/* Header qatori: Ikona, Sarlavha, Holat va Yopish */
+.samdu-hud-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.samdu-hud-title-wrap {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+}
+
+.samdu-hud-icon-badge {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 8px;
+  background: rgba(56, 189, 248, 0.2);
+  color: #38bdf8;
+  border: 1px solid rgba(56, 189, 248, 0.35);
+  flex-shrink: 0;
+}
+
+:root.vision-mode .samdu-hud-icon-badge {
+  background: #ffeb3b;
+  color: #000000;
+  border-color: #ffeb3b;
+}
+
+.samdu-hud-title {
+  font-size: 13px;
+  font-weight: 700;
+  color: #ffffff;
+  letter-spacing: 0.2px;
+  white-space: nowrap;
+}
+
+:root.vision-mode .samdu-hud-title {
+  color: #ffeb3b;
+}
+
+/* Audio Ekvalayzer To'lqinlari (Equalizer Waves) */
+.samdu-hud-waves {
+  display: flex;
+  align-items: center;
+  gap: 3px;
+  height: 14px;
+}
+
+.samdu-wave-bar {
+  width: 3px;
+  height: 4px;
+  background: #38bdf8;
+  border-radius: 2px;
+  transition: height 0.15s ease;
+}
+
+:root.vision-mode .samdu-wave-bar {
+  background: #ffeb3b;
+}
+
+.samdu-wave-bar.speaking {
+  animation: waveBarBounce 0.6s ease-in-out infinite alternate;
+}
+
+.samdu-wave-bar.speaking:nth-child(1) {
+  animation-delay: 0s;
+}
+.samdu-wave-bar.speaking:nth-child(2) {
+  animation-delay: 0.2s;
+}
+.samdu-wave-bar.speaking:nth-child(3) {
+  animation-delay: 0.4s;
+}
+
+@keyframes waveBarBounce {
+  from {
+    height: 4px;
+  }
+  to {
+    height: 14px;
+  }
+}
+
+/* Xozir o'qilayotgan matn ko'rinishi */
+.samdu-hud-text-preview {
+  font-size: 11.5px;
+  line-height: 1.35;
+  color: #94a3b8;
+  background: rgba(255, 255, 255, 0.05);
+  padding: 6px 10px;
+  border-radius: 10px;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  max-height: 48px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+}
+
+:root.vision-mode .samdu-hud-text-preview {
+  background: #111111;
+  color: #ffffff;
+  border-color: #ffeb3b;
+}
+
+/* Boshqaruv tugmalari paneli */
+.samdu-hud-controls {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-top: 2px;
+}
+
+.samdu-hud-btn-group {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.samdu-hud-rate-btn {
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  color: #cbd5e1;
+  border-radius: 6px;
+  padding: 3px 7px;
+  font-size: 11px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.samdu-hud-rate-btn:hover {
+  background: rgba(255, 255, 255, 0.18);
+  color: #ffffff;
+}
+
+.samdu-hud-rate-btn.active {
+  background: #38bdf8;
+  color: #0b152d;
+  border-color: #38bdf8;
+  font-weight: 700;
+}
+
+:root.vision-mode .samdu-hud-rate-btn.active {
+  background: #ffeb3b;
+  color: #000000;
+  border-color: #ffeb3b;
+}
+
+.samdu-hud-stop-btn {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  background: rgba(239, 68, 68, 0.2);
+  border: 1px solid rgba(239, 68, 68, 0.4);
+  color: #fca5a5;
+  border-radius: 8px;
+  padding: 4px 10px;
+  font-size: 11.5px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.samdu-hud-stop-btn:hover {
+  background: rgba(239, 68, 68, 0.35);
+  color: #ffffff;
+  border-color: #ef4444;
+}
+
+:root.vision-mode .samdu-hud-stop-btn {
+  background: #000;
+  border-color: #ffeb3b;
+  color: #ffeb3b;
+}
+
+.samdu-hud-dismiss-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  border-radius: 6px;
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  color: #94a3b8;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.samdu-hud-dismiss-btn:hover {
+  background: rgba(255, 255, 255, 0.2);
+  color: #ffffff;
+}
+
+:root.vision-mode .samdu-hud-dismiss-btn {
+  color: #ffeb3b;
+  border-color: #ffeb3b;
+}
+
+/* Mobil qurilmalarda moslashuv */
+@media (max-width: 640px) {
+  .samdu-screen-reader-hud {
+    bottom: 74px;
+    left: 12px;
+    width: calc(100vw - 24px);
+    padding: 10px 12px;
+  }
+}

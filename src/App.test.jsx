@@ -96,6 +96,38 @@ describe('Display mode controls', () => {
     const reopenPill = screen.getByRole('button', { name: 'Maxsus imkoniyatlar' });
     expect(reopenPill).toBeInTheDocument();
   });
+
+  it('controls the screen voice narrator (suxandon) on hover and persists settings', () => {
+    render(<App />);
+
+    // Maxsus rejimni yoqish
+    const visionToggle = screen.getAllByRole('button', { name: 'Ko‘zi ojizlar uchun rejim' })[0];
+    fireEvent.click(visionToggle);
+
+    const panel = screen.getByRole('complementary', { name: 'Maxsus imkoniyatlar' });
+    expect(panel).toBeInTheDocument();
+
+    // Ovozli o'qishni yoqish tugmasi
+    const voiceReaderBtn = within(panel).getByRole('button', { name: 'Ovozli o‘qishni yoqish' });
+    expect(voiceReaderBtn).toBeInTheDocument();
+    fireEvent.click(voiceReaderBtn);
+
+    // Ovozli o'qish yoqilganini tekshirish
+    expect(window.localStorage.getItem('samdu-voice-reader')).toBe('true');
+    expect(screen.getByRole('region', { name: 'Ovozli jo‘rlik (Suxandon)' })).toBeInTheDocument();
+    expect(screen.getByText('Suxandon faol')).toBeInTheDocument();
+
+    // Tezlikni o'zgartirish (1.25x)
+    const speedBtn = within(panel).getByRole('button', { name: '1.25x' });
+    fireEvent.click(speedBtn);
+    expect(window.localStorage.getItem('samdu-voice-rate')).toBe('1.25');
+
+    // Standart holatga qaytarish (Reset)
+    const resetBtn = within(panel).getByRole('button', { name: 'Standart holatga qaytarish' });
+    fireEvent.click(resetBtn);
+    expect(window.localStorage.getItem('samdu-voice-reader')).toBe('false');
+    expect(screen.queryByRole('region', { name: 'Ovozli jo‘rlik (Suxandon)' })).not.toBeInTheDocument();
+  });
 });
 
 describe('Site search', () => {
