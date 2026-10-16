@@ -14,6 +14,7 @@ import SamduFloatingLocationPill from './components/SamduFloatingLocationPill';
 import SamduChatBot from './components/SamduChatBot';
 import SpecialViewArea from './components/SpecialViewArea';
 import UsefulLinks from './components/UsefulLinks';
+import TechCapabilities from './components/TechCapabilities';
 import { translate } from './i18n';
 
 export default function App() {
@@ -219,6 +220,11 @@ export default function App() {
             {/* 6. Foydali saytlar va manbalar (gov.uz, edu.uz, ziyonet.uz, lex.uz, uza.uz, my.gov.uz) */}
             <ScrollReveal animation="fade-up">
               <UsefulLinks language={language} />
+            </ScrollReveal>
+
+            {/* 7. Texnologik imkoniyatlar */}
+            <ScrollReveal animation="fade-up">
+              <TechCapabilities language={language} />
             </ScrollReveal>
           </>
         ) : (

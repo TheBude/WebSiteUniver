@@ -303,6 +303,13 @@ function getLanguageEntries(language) {
       searchTerms: ['iqtibos', 'mirziyoyev', 'tarbiya'],
       targetHash: 'Unversitet',
     }, language),
+    createEntry({
+      label: 'Texnologik imkoniyatlar',
+      breadcrumb: ['Bosh sahifa'],
+      type: 'Bo‘lim',
+      searchTerms: ['texnologiya', 'imkoniyat', 'xavfsizlik', 'ssr', 'seo', 'baza', 'tezlik'],
+      targetHash: 'tech-capabilities-section',
+    }, language),
   );
 
   entriesCache.set(language, entries);

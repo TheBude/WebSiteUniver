@@ -319,6 +319,7 @@ const translations = {
   "O'zbekiston Milliy axborot agentligi": ['Ózbekstan Milliy málimleme agentligi', 'Национальное информационное агентство Узбекистана', 'National Information Agency of Uzbekistan'],
   'Yagona interaktiv davlat xizmatlari': ['Birkelki interaktiv mámleketlik xızmetler', 'Единый портал интерактивных государственных услуг', 'Single Interactive State Services Portal'],
   'Havolaga o‘tish': ['Siltemege ótiw', 'Перейти по ссылке', 'Open link'],
+  'Texnologik imkoniyatlar': ['Texnologiyalıq imkaniyatlar', 'Технологические возможности', 'Technological Capabilities'],
 };
 
 export function translate(text, language = 'uz') {

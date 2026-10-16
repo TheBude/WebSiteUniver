@@ -1,0 +1,177 @@
+/* ========================================================
+   SamDU Texnologik Imkoniyatlar (Tech Capabilities) Stillari
+   Yorug', Tungi (Dark) va Ko'zi ojizlar (Vision Mode) rejimlari
+   ======================================================== */
+
+.samdu-tech-section {
+  width: 100%;
+  margin: 2.5rem 0 3.5rem 0;
+  content-visibility: auto;
+  contain-intrinsic-size: 1px 480px;
+}
+
+.samdu-tech-container {
+  background: radial-gradient(circle at 50% 0%, #152c5b 0%, #0c1a38 60%, #081226 100%);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  box-shadow: 0 20px 45px -10px rgba(11, 25, 59, 0.5);
+  border-radius: 1.5rem;
+  padding: 2.5rem 1.5rem;
+  position: relative;
+  overflow: hidden;
+}
+
+@media (min-width: 640px) {
+  .samdu-tech-container {
+    padding: 3rem 2rem;
+    border-radius: 2rem;
+  }
+}
+
+@media (min-width: 1024px) {
+  .samdu-tech-container {
+    padding: 3.5rem 3rem;
+  }
+}
+
+/* Fon nuri effekti */
+.samdu-tech-container::before {
+  content: '';
+  position: absolute;
+  top: -20%;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 65%;
+  height: 40%;
+  background: radial-gradient(ellipse at center, rgba(56, 189, 248, 0.18), transparent 70%);
+  pointer-events: none;
+}
+
+/* Card stillari */
+.samdu-tech-card {
+  background: #ffffff;
+  color: #0f172a;
+  border-radius: 1.25rem;
+  padding: 1.5rem;
+  box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.25);
+  border: 1.5px solid rgba(255, 255, 255, 0.6);
+  transition: transform 0.28s cubic-bezier(0.16, 1, 0.3, 1),
+              box-shadow 0.28s cubic-bezier(0.16, 1, 0.3, 1),
+              border-color 0.28s ease;
+  display: flex;
+  flex-direction: column;
+}
+
+.samdu-tech-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 20px 35px -8px rgba(0, 0, 0, 0.35);
+  border-color: rgba(56, 189, 248, 0.6);
+}
+
+.samdu-tech-icon-wrap {
+  width: 3.25rem;
+  height: 3.25rem;
+  border-radius: 0.875rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #ffffff;
+  margin-bottom: 1.15rem;
+  flex-shrink: 0;
+  box-shadow: 0 6px 14px -3px rgba(0, 0, 0, 0.2);
+  transition: transform 0.25s ease;
+}
+
+.samdu-tech-card:hover .samdu-tech-icon-wrap {
+  transform: scale(1.08);
+}
+
+.samdu-tech-card-title {
+  font-size: 1.0625rem;
+  font-weight: 700;
+  color: #0f172a;
+  margin-bottom: 0.5rem;
+  line-height: 1.35;
+}
+
+.samdu-tech-card-desc {
+  font-size: 0.8125rem;
+  line-height: 1.55;
+  color: #475569;
+  flex-grow: 1;
+}
+
+/* ----------------------------------------------------
+   TUNGI REJIM (DARK MODE)
+   ---------------------------------------------------- */
+:root.dark-mode .samdu-tech-container,
+:root.dark .samdu-tech-container {
+  background: radial-gradient(circle at 50% 0%, #0d1e3d 0%, #081329 60%, #050b18 100%);
+  border-color: rgba(255, 255, 255, 0.1);
+  box-shadow: 0 20px 45px -10px rgba(0, 0, 0, 0.7);
+}
+
+:root.dark-mode .samdu-tech-card,
+:root.dark .samdu-tech-card {
+  background: rgba(15, 29, 56, 0.85);
+  backdrop-filter: blur(8px);
+  border-color: rgba(255, 255, 255, 0.08);
+  color: #f8fafc;
+  box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.5);
+}
+
+:root.dark-mode .samdu-tech-card:hover,
+:root.dark .samdu-tech-card:hover {
+  background: rgba(21, 39, 77, 0.95);
+  border-color: rgba(56, 189, 248, 0.5);
+  box-shadow: 0 20px 35px -8px rgba(0, 0, 0, 0.6);
+}
+
+:root.dark-mode .samdu-tech-card-title,
+:root.dark .samdu-tech-card-title {
+  color: #ffffff;
+}
+
+:root.dark-mode .samdu-tech-card-desc,
+:root.dark .samdu-tech-card-desc {
+  color: #94a3b8;
+}
+
+/* ----------------------------------------------------
+   KO'ZI OJIZLAR UCHUN MAXSUS REJIM (VISION MODE)
+   ---------------------------------------------------- */
+:root.vision-mode .samdu-tech-container {
+  background: #000000 !important;
+  border: 2px solid #ffeb3b !important;
+  box-shadow: none !important;
+}
+
+:root.vision-mode .samdu-tech-card {
+  background: #000000 !important;
+  border: 2px solid #ffeb3b !important;
+  color: #ffffff !important;
+  box-shadow: none !important;
+}
+
+:root.vision-mode .samdu-tech-card-title {
+  color: #ffeb3b !important;
+  font-size: 1.15em !important;
+}
+
+:root.vision-mode .samdu-tech-card-desc {
+  color: #ffffff !important;
+  font-size: 0.95em !important;
+}
+
+:root.vision-mode .samdu-tech-icon-wrap {
+  border: 2px solid #ffeb3b !important;
+}
+
+/* Oq-qora rejim */
+html.spc-grayscale .samdu-tech-icon-wrap {
+  filter: grayscale(100%) !important;
+}
+
+/* Qorong'i invert rejim */
+html.spc-dark .samdu-tech-icon-wrap {
+  filter: grayscale(100%) invert(100%) !important;
+}
