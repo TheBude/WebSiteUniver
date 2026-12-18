@@ -1,10 +1,12 @@
 import React, { useEffect, useState } from 'react';
 import { homeCarouselSlides } from '../../data/homeCarouselSlides';
+import { prefersReducedMotion } from '../../utils/prefersReducedMotion';
 import './HomeCarousel.css';
 
 export default function HomeCarousel({ language = 'uz' }) {
   const [activeIndex, setActiveIndex] = useState(0);
   const [direction, setDirection] = useState('next');
+  const [isPaused, setIsPaused] = useState(false);
 
   const handleNext = () => {
     setDirection('next');
@@ -17,6 +19,9 @@ export default function HomeCarousel({ language = 'uz' }) {
   };
 
   useEffect(() => {
+    // Harakatni kamaytirish yoqilgan yoki foydalanuvchi sichqoncha/fokus bilan to'xtatgan bo'lsa, o'zi aylanmaydi
+    if (isPaused || prefersReducedMotion()) return undefined;
+
     const intervalId = window.setInterval(() => {
       if (typeof document !== 'undefined' && document.hidden) return;
       setDirection('next');
@@ -24,7 +29,7 @@ export default function HomeCarousel({ language = 'uz' }) {
     }, 5000);
 
     return () => window.clearInterval(intervalId);
-  }, []);
+  }, [isPaused]);
 
   const slide = homeCarouselSlides[activeIndex];
 
@@ -34,7 +39,14 @@ export default function HomeCarousel({ language = 'uz' }) {
   const altText = typeof slide.imageAlt === 'object' ? slide.imageAlt[language] || slide.imageAlt.uz : slide.imageAlt;
 
   return (
-    <section className="home-carousel" aria-label="Universitet haqida ma’lumotlar">
+    <section
+      className="home-carousel"
+      aria-label="Universitet haqida ma’lumotlar"
+      onMouseEnter={() => setIsPaused(true)}
+      onMouseLeave={() => setIsPaused(false)}
+      onFocus={() => setIsPaused(true)}
+      onBlur={() => setIsPaused(false)}
+    >
       {/* Slayd rasmi, qorong'ulatish foni va matnlar */}
       <article
         className={`home-carousel__slide home-carousel__slide--${direction}`}

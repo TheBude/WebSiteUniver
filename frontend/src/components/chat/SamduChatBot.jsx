@@ -26,6 +26,7 @@ export default function SamduChatBot({ language = 'uz', onNavigate }) {
 
   const messagesEndRef = useRef(null);
   const inputRef = useRef(null);
+  const triggerRef = useRef(null);
   const recognitionRef = useRef(null);
 
   // Dastlabki salomlashuv xabari
@@ -75,6 +76,19 @@ export default function SamduChatBot({ language = 'uz', onNavigate }) {
       }
       setSpeakingMsgId(null);
     }
+  }, [isOpen]);
+
+  // Esc tugmasi chat oynasini yopadi va fokusni trigger tugmasiga qaytaradi
+  useEffect(() => {
+    if (!isOpen) return undefined;
+    const handleKeyDown = (event) => {
+      if (event.key === 'Escape') {
+        setIsOpen(false);
+        triggerRef.current?.focus();
+      }
+    };
+    document.addEventListener('keydown', handleKeyDown);
+    return () => document.removeEventListener('keydown', handleKeyDown);
   }, [isOpen]);
 
   const handleSendMessage = (textToSend) => {
@@ -260,13 +274,14 @@ export default function SamduChatBot({ language = 'uz', onNavigate }) {
       {/* 1. Suzuvchi trigger tugmasi va popup */}
       <div className="samdu-chat-trigger-wrap" aria-label={t('SamDU AI Maslahatchi')}>
         {showGreeting && !isOpen && (
-          <div
-            className="samdu-chat-greeting-bubble"
-            onClick={() => setIsOpen(true)}
-            role="button"
-            tabIndex={0}
-          >
-            <span>💬 {t('Savolingiz bormi? Yordam beraman!')}</span>
+          <div className="samdu-chat-greeting-bubble">
+            <button
+              type="button"
+              className="samdu-chat-greeting-open"
+              onClick={() => setIsOpen(true)}
+            >
+              <span aria-hidden="true">💬</span> {t('Savolingiz bormi? Yordam beraman!')}
+            </button>
             <button
               type="button"
               className="samdu-chat-greeting-close"
@@ -286,6 +301,7 @@ export default function SamduChatBot({ language = 'uz', onNavigate }) {
 
         <button
           type="button"
+          ref={triggerRef}
           className="samdu-chat-trigger-btn"
           onClick={() => setIsOpen((prev) => !prev)}
           title={isOpen ? t('Chatni yopish') : t('SamDU AI Maslahatchi')}

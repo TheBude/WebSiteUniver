@@ -1,4 +1,5 @@
 import React, { useState, useEffect, useRef, useMemo } from 'react';
+import { prefersReducedMotion } from '../../utils/prefersReducedMotion';
 import './QuickServices.css';
 
 const servicesData = [
@@ -186,7 +187,7 @@ export default function QuickServices({ language = 'uz', onServiceClick }) {
 
   // Avtomatik aylanish (har 2.8 soniyada)
   useEffect(() => {
-    if (isPaused) return undefined;
+    if (isPaused || prefersReducedMotion()) return undefined;
 
     const interval = setInterval(() => {
       if (typeof document !== 'undefined' && document.hidden) return;
@@ -254,7 +255,12 @@ export default function QuickServices({ language = 'uz', onServiceClick }) {
                 role="button"
                 tabIndex={0}
                 onClick={() => handleCardClick(item)}
-                onKeyDown={(e) => e.key === 'Enter' && handleCardClick(item)}
+                onKeyDown={(e) => {
+                  if (e.key === 'Enter' || e.key === ' ') {
+                    e.preventDefault();
+                    handleCardClick(item);
+                  }
+                }}
               >
                 <div className="samdu-service-icon-box">
                   {item.isCustomBadge ? (

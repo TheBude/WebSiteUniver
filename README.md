@@ -50,6 +50,6 @@ npm run preview
 
 ## Deploy
 
-`npm run build` muvaffaqiyatli tugagach, hosting’ga `frontend/dist/` ichidagi fayllarni joylang. Vite `base: './'` ishlatadi, shuning uchun asset’lar root domenida ham, subpath’da joylanganda ham nisbiy yo‘l bilan topiladi.
+`npm run build` muvaffaqiyatli tugagach, hosting’ga `frontend/dist/` ichidagi fayllarni joylang. Vite `base: '/'` ishlatadi, shuning uchun sayt domen ildizida (masalan Vercel) joylanishi kerak; subpath’ga joylash uchun `frontend/vite.config.js` dagi `base` ni o‘zgartiring. Marshrutlash hash (`#...`) orqali ishlaydi, shuning uchun SPA rewrite kerak emas: noma’lum yo‘llar `404.html` ni ko‘rsatadi. Xavfsizlik headerlari va kesh `vercel.json` da sozlangan.
 
 Saytda backend API yoki maxfiy environment variable talab qilinmaydi. Tanlangan til brauzerning `localStorage` xotirasida saqlanadi. Navbar’dagi ijtimoiy tarmoq ikonlari hozircha placeholder havolalarsiz ko‘rsatiladi; release’dan oldin rasmiy ijtimoiy URL’lar berilsa, ularni ulash kerak.

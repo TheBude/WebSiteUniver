@@ -104,10 +104,10 @@ export default function HeaderBanner({
                     </div>
                     
                     <div className="flex min-w-0 flex-1 flex-col text-left font-sans">
-                        <span className="break-words text-[10px] sm:text-sm font-black leading-tight tracking-wide text-slate-100 uppercase group-hover:text-blue-200 transition-colors">
+                        <span className="break-words text-[0.625rem] sm:text-sm font-black leading-tight tracking-wide text-slate-100 uppercase group-hover:text-blue-200 transition-colors">
                             {t('SHAROF RASHIDOV NOMIDAGI')}
                         </span>
-                        <span className="break-words text-[11px] sm:text-base font-black tracking-normal text-white uppercase leading-tight group-hover:text-blue-100 transition-colors">
+                        <span className="break-words text-[0.6875rem] sm:text-base font-black tracking-normal text-white uppercase leading-tight group-hover:text-blue-100 transition-colors">
                             {t('SAMARQAND DAVLAT UNIVERSITETI')}
                         </span>
                     </div>
@@ -115,7 +115,7 @@ export default function HeaderBanner({
 
                 {/* Navbardagi animatsiyali ma'lumotlar va Prezident iqtibosi bloki (hoverda to'xtaydi) */}
                 <div 
-                    className="hidden md:block flex-1 max-w-[640px] h-[58px] overflow-hidden relative group/banner rounded-lg px-2 hover:bg-white/[0.04] transition-colors"
+                    className="hidden md:block flex-1 max-w-[640px] h-[3.625rem] overflow-hidden relative group/banner rounded-lg px-2 hover:bg-white/[0.04] transition-colors"
                     onMouseEnter={() => setIsPaused(true)}
                     onMouseLeave={() => setIsPaused(false)}
                     onTouchStart={() => setIsPaused(true)}
@@ -127,12 +127,12 @@ export default function HeaderBanner({
                     >
 
                         {/* Slayd 1: Universitet manzili, telefon va ijtimoiy tarmoqlar */}
-                        <div className="h-[58px] min-h-[58px] flex items-center justify-between gap-4 shrink-0">
+                        <div className="h-[3.625rem] min-h-[3.625rem] flex items-center justify-between gap-4 shrink-0">
                             {/* Joylashuv ma'lumotlari (Xaritaga o'tish havolasi) */}
                             <a
                                 href="#samdu-location-map-widget"
                                 onClick={handleLocationClick}
-                                className="flex flex-col text-left text-xs leading-snug group/loc no-underline text-inherit cursor-pointer"
+                                className="flex flex-col text-left text-[12px] leading-snug group/loc no-underline text-inherit cursor-pointer"
                                 title={t('SamDU interaktiv xaritasini ko‘rish')}
                             >
                                 <span className="text-slate-300 font-normal group-hover/loc:text-blue-300 transition-colors flex items-center gap-1">
@@ -221,14 +221,14 @@ export default function HeaderBanner({
                         <a
                             href="#Universitet"
                             onClick={handleQuoteClick}
-                            className="h-[58px] min-h-[58px] flex items-center justify-between gap-4 shrink-0 no-underline text-inherit group/quote cursor-pointer"
+                            className="h-[3.625rem] min-h-[3.625rem] flex items-center justify-between gap-4 shrink-0 no-underline text-inherit group/quote cursor-pointer"
                             title={t('Batafsil tanishish')}
                         >
                             <div className="flex items-center gap-2">
                                 <span className="text-2xl text-blue-400 font-serif leading-none select-none group-hover/quote:scale-110 transition-transform">
                                     “
                                 </span>
-                                <p className="text-xs sm:text-[13px] text-slate-100 italic leading-snug font-normal line-clamp-2 group-hover/quote:text-blue-100 transition-colors">
+                                <p className="text-xs sm:text-[0.8125rem] text-slate-100 italic leading-snug font-normal line-clamp-2 group-hover/quote:text-blue-100 transition-colors">
                                     {t('Agar mendan sizni nima qiynaydi? deb so‘rasangiz, farzandlarimizning ta’lim va tarbiyasi deb javob beraman.')}
                                 </p>
                             </div>

@@ -42,7 +42,7 @@
   margin: 0;
   padding: 10px 12px 12px;
   color: #475569;
-  font-size: 12px;
+  font-size: 0.75rem;
 }
 
 .site-search__results {
@@ -74,14 +74,14 @@
 }
 
 .site-search__result-label {
-  font-size: 13px;
+  font-size: 0.8125rem;
   font-weight: 650;
   line-height: 1.35;
 }
 
 .site-search__result-meta {
   color: #64748b;
-  font-size: 11px;
+  font-size: 0.6875rem;
   line-height: 1.35;
 }
 

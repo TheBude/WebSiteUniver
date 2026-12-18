@@ -179,12 +179,12 @@
 }
 
 .samdu-stars {
-  font-size: 7px;
+  font-size: 0.4375rem;
   letter-spacing: 1px;
 }
 
 .samdu-erasmus-text {
-  font-size: 10px;
+  font-size: 0.625rem;
   font-weight: 700;
   color: #ffffff;
   margin: 1px 0;
@@ -197,7 +197,7 @@
 
 .samdu-service-title {
   margin: 0;
-  font-size: 14px;
+  font-size: 0.875rem;
   font-weight: 600;
   line-height: 1.35;
   color: #1d4ed8;
@@ -304,7 +304,7 @@
   }
 
   .samdu-service-title {
-    font-size: 13px;
+    font-size: 0.8125rem;
   }
 }
 
@@ -319,7 +319,7 @@
   }
 
   .samdu-service-title {
-    font-size: 13.5px;
+    font-size: 0.8438rem;
     word-break: break-word;
     overflow-wrap: break-word;
   }

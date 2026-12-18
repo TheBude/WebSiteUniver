@@ -430,22 +430,22 @@ export const knowledgeBase = [
     response: {
       uz: {
         text: '🔬 **SamDU Ilmiy Faoliyat va Oliy Ta’limdan Keyingi Ta’lim:**\n\n• **Tayanch doktorantura (PhD):** Oylik stipendiya — 6 210 435 so‘m.\n• **Doktorantura (DSc):** Oylik stipendiya — 7 934 850 so‘m.\n• **Ilmiy darajalar beruvchi kengashlar:** 18 ta ixtisoslashtirilgan ilmiy kengash faoliyat yuritadi.\n• Hujjat topshirish: daraja.ilmiy.uz yagona elektron tizimi orqali yiliga ikki marotaba amalga oshiriladi.',
-        link: { hash: 'Oliy ta’limdan keyingi ta’lim', label: 'Doktorantura sahifasini ochish' },
+        link: { hash: 'Doktorantura', label: 'Doktorantura sahifasini ochish' },
         suggestions: ['Stipendiyalar miqdori', 'Ilmiy jurnallar', 'Fakultetlar'],
       },
       qr: {
         text: '🔬 **SamDU Ilimiy iskerlik hám Doktorantura:**\n\n• PhD stipendiyası: 6 210 435 so‘m/ay.\n• DSc stipendiyası: 7 934 850 so‘m/ay.\n• Arza tapsırıw: daraja.ilmiy.uz arqalı.',
-        link: { hash: 'Oliy ta’limdan keyingi ta’lim', label: 'Doktorantura beti' },
+        link: { hash: 'Doktorantura', label: 'Doktorantura beti' },
         suggestions: ['Stipendiyalar'],
       },
       ru: {
         text: '🔬 **Научная деятельность и послевузовское образование СамГУ:**\n\n• **Базовая докторантура (PhD):** стипендия 6 210 435 сум/мес.\n• **Докторантура (DSc):** стипендия 7 934 850 сум/мес.\n• 18 действующих специализированных научных советов по защите диссертаций.\n• Подача заявок через единый портал daraja.ilmiy.uz.',
-        link: { hash: 'Oliy ta’limdan keyingi ta’lim', label: 'Раздел докторантуры' },
+        link: { hash: 'Doktorantura', label: 'Раздел докторантуры' },
         suggestions: ['Размеры стипендий', 'Научные советы'],
       },
       en: {
         text: '🔬 **SamSU Postgraduate Studies & Doctoral Programs:**\n\n• **PhD Fellowship (Monthly):** 6,210,435 UZS.\n• **DSc Fellowship (Monthly):** 7,934,850 UZS.\n• 18 accredited specialized academic councils for thesis defense.\n• Online submissions via daraja.ilmiy.uz.',
-        link: { hash: 'Oliy ta’limdan keyingi ta’lim', label: 'Postgraduate Studies Page' },
+        link: { hash: 'Doktorantura', label: 'Postgraduate Studies Page' },
         suggestions: ['Scholarship details', 'Research institutes'],
       },
     },

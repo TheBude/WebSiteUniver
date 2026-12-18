@@ -109,7 +109,7 @@ export default function UsefulLinks({ language = 'uz' }) {
     >
       {/* Sarlavha va Badge bloki */}
       <div className="mb-6 flex flex-col items-center text-center sm:mb-8">
-        <div className="useful-link-badge mb-2.5 inline-flex items-center gap-1.5 rounded-full border border-sky-400/30 bg-sky-500/10 px-3.5 py-1 text-xs font-bold uppercase tracking-wider text-sky-600 dark:bg-sky-500/15 dark:text-sky-300">
+        <div className="useful-link-badge mb-2.5 inline-flex items-center gap-1.5 rounded-full border border-sky-400/30 bg-sky-500/10 px-3.5 py-1 text-xs font-bold uppercase tracking-wider text-sky-700 dark:bg-sky-500/15 dark:text-sky-300">
           <svg className="h-3.5 w-3.5 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth="2.5">
             <path strokeLinecap="round" strokeLinejoin="round" d="M13.828 10.172a4 4 0 00-5.656 0l-4 4a4 4 0 105.656 5.656l1.102-1.101m-.758-4.899a4 4 0 005.656 0l4-4a4 4 0 00-5.656-5.656l-1.1 1.1" />
           </svg>

@@ -7,7 +7,7 @@
   margin-top: 14px;
   width: 100%;
   border-radius: 14px;
-  background: rgba(15, 29, 56, 0.75);
+  background: #0f1d38;
   border: 1px solid rgba(255, 255, 255, 0.12);
   box-shadow: 0 8px 24px -4px rgba(0, 0, 0, 0.35);
   overflow: hidden;
@@ -58,7 +58,7 @@
   display: flex;
   align-items: center;
   gap: 7px;
-  font-size: 11.5px;
+  font-size: 0.7188rem;
   font-weight: 600;
   color: #e2e8f0;
   letter-spacing: 0.01em;
@@ -110,7 +110,7 @@
   background: transparent;
   border: 1px solid rgba(255, 255, 255, 0.15);
   color: #cbd5e1;
-  font-size: 10.5px;
+  font-size: 0.6563rem;
   padding: 2px 7px;
   border-radius: 5px;
   cursor: pointer;
@@ -206,7 +206,7 @@
   justify-content: center;
   gap: 8px;
   color: #94a3b8;
-  font-size: 11px;
+  font-size: 0.6875rem;
   z-index: 2;
   transition: opacity 0.3s ease;
 }
@@ -241,7 +241,7 @@
   display: flex;
   align-items: center;
   gap: 5px;
-  font-size: 10.5px;
+  font-size: 0.6563rem;
   font-weight: 500;
   color: #f1f5f9;
   box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
@@ -281,7 +281,7 @@
   align-items: center;
   justify-content: center;
   gap: 5px;
-  font-size: 11px;
+  font-size: 0.6875rem;
   font-weight: 550;
   padding: 6px 8px;
   border-radius: 7px;
@@ -410,7 +410,7 @@
 
 .samdu-map-modal-title {
   margin: 0;
-  font-size: 17px;
+  font-size: 1.0625rem;
   font-weight: 750;
   color: #ffffff;
   display: flex;
@@ -430,7 +430,7 @@
 
 .samdu-map-modal-subtitle {
   margin: 3px 0 0;
-  font-size: 12.5px;
+  font-size: 0.7813rem;
   color: #94a3b8;
 }
 
@@ -526,14 +526,14 @@
 
 .samdu-map-info-text strong {
   display: block;
-  font-size: 12.5px;
+  font-size: 0.7813rem;
   color: #ffffff;
   margin-bottom: 2px;
 }
 
 .samdu-map-info-text p {
   margin: 0;
-  font-size: 12px;
+  font-size: 0.75rem;
   color: #94a3b8;
   line-height: 1.45;
 }
@@ -558,7 +558,7 @@
   gap: 8px;
   padding: 8px 16px;
   border-radius: 8px;
-  font-size: 13px;
+  font-size: 0.8125rem;
   font-weight: 600;
   text-decoration: none;
   cursor: pointer;
@@ -650,7 +650,7 @@
   display: flex;
   align-items: center;
   gap: 8px;
-  font-size: 12.5px;
+  font-size: 0.7813rem;
   font-weight: 650;
   cursor: pointer;
   padding: 4px 0;
@@ -766,7 +766,7 @@
   }
   .samdu-map-action-link,
   .samdu-map-action-btn {
-    font-size: 10px;
+    font-size: 0.625rem;
     padding: 6px 4px;
     gap: 3px;
   }
@@ -777,6 +777,6 @@
     padding: 3px 5px 3px 10px;
   }
   .samdu-floating-loc-btn {
-    font-size: 11.5px;
+    font-size: 0.7188rem;
   }
 }

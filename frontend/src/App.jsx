@@ -18,6 +18,19 @@ import UsefulLinks from './components/home/UsefulLinks';
 import TechCapabilities from './components/home/TechCapabilities';
 import { translate } from './i18n';
 
+// Bosh sahifa ichidagi bo'limlarga olib boruvchi hash'lar (ichki sahifa emas)
+const HOME_SECTION_ANCHORS = ['tech-capabilities-section'];
+
+// Noto'g'ri kodlangan hash (masalan "%E0%A4%A") ilovani yiqitmasligi uchun.
+function readHash() {
+  const raw = window.location.hash.replace(/^#/, '');
+  try {
+    return decodeURIComponent(raw);
+  } catch {
+    return raw;
+  }
+}
+
 export default function App() {
   const [isSidebarOpen, setIsSidebarOpen] = useState(false);
   const [isDarkMode, setIsDarkMode] = useState(() => window.localStorage.getItem('samdu-dark-mode') === 'true');
@@ -97,7 +110,7 @@ export default function App() {
 
   const [currentHash, setCurrentHash] = useState(() => {
     if (typeof window !== 'undefined') {
-      return decodeURIComponent(window.location.hash.replace(/^#/, ''));
+      return readHash();
     }
     return '';
   });
@@ -141,7 +154,7 @@ export default function App() {
   // Hash-based SPA routing
   useEffect(() => {
     const handleHashChange = () => {
-      const hash = decodeURIComponent(window.location.hash.replace(/^#/, ''));
+      const hash = readHash();
       setCurrentHash(hash);
       window.scrollTo({ top: 0, behavior: 'smooth' });
     };
@@ -185,10 +198,28 @@ export default function App() {
     }
   };
 
-  const isHomeView = !currentHash || currentHash === 'bosh-sahifa' || currentHash === 'main';
+  // "#main-content" hash-marshrutlashni buzmasligi uchun fokus qo'lda ko'chiriladi
+  const handleSkipToContent = (event) => {
+    event.preventDefault();
+    document.getElementById('main-content')?.focus();
+  };
+
+  const isHomeView = !currentHash || currentHash === 'bosh-sahifa' || currentHash === 'main' || HOME_SECTION_ANCHORS.includes(currentHash);
+
+  // Qidiruvdan kelgan bo'lim hash'i bo'lsa, bosh sahifada shu bo'limga o'tkaziladi
+  useEffect(() => {
+    if (!HOME_SECTION_ANCHORS.includes(currentHash)) return undefined;
+    const timer = window.setTimeout(() => {
+      document.getElementById(currentHash)?.scrollIntoView({ behavior: 'smooth' });
+    }, 150);
+    return () => window.clearTimeout(timer);
+  }, [currentHash]);
 
   return (
     <div className="site-shell min-h-screen pl-0 md:pl-16">
+      <a href="#main-content" className="skip-link" onClick={handleSkipToContent}>
+        {translate('Asosiy mazmunga o‘tish', language)}
+      </a>
       <SpecialViewArea
         language={language}
         isOpen={isVisionToolbarOpen}
@@ -234,7 +265,7 @@ export default function App() {
         onToggleVisionMode={handleToggleVisionMode}
       />
 
-      <main className="max-w-7xl mx-auto px-3 sm:px-6 py-4 sm:py-8">
+      <main id="main-content" tabIndex={-1} className="max-w-7xl mx-auto px-3 sm:px-6 py-4 sm:py-8 focus:outline-none">
         {/* Test va a11y uchun bosh sahifa sarlavhasi */}
         <h1 className="sr-only">{translate('Bosh sahifa', language)}</h1>
 

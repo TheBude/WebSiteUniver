@@ -25,7 +25,7 @@
 
 .samdu-news-page-title {
   margin: 0 0 10px;
-  font-size: clamp(24px, 3.2vw, 36px);
+  font-size: clamp(1.5rem, 3.2vw, 2.25rem);
   font-weight: 800;
   color: #0f172a;
   letter-spacing: -0.025em;
@@ -42,7 +42,7 @@
 
 .samdu-news-page-subtitle {
   margin: 0;
-  font-size: 15.5px;
+  font-size: 0.9688rem;
   color: #475569;
   line-height: 1.6;
   max-width: 800px;
@@ -106,7 +106,7 @@
   background: #f8fafc;
   border: 1.5px solid #cbd5e1;
   border-radius: 10px;
-  font-size: 13.5px;
+  font-size: 0.8438rem;
   color: #0f172a;
   outline: none;
   transition: all 0.2s ease;
@@ -141,7 +141,7 @@
   background: none;
   border: none;
   color: #94a3b8;
-  font-size: 20px;
+  font-size: 1.25rem;
   line-height: 1;
   cursor: pointer;
   padding: 2px 6px;
@@ -161,7 +161,7 @@
   border: 1px solid #e2e8f0;
   background: #f8fafc;
   color: #475569;
-  font-size: 13px;
+  font-size: 0.8125rem;
   font-weight: 600;
   cursor: pointer;
   transition: all 0.2s ease;
@@ -193,7 +193,7 @@
 }
 
 :root.dark-mode .samdu-news-cat-btn.is-active {
-  background: #3b82f6;
+  background: #2563eb;
   border-color: #3b82f6;
   color: #ffffff;
 }
@@ -220,7 +220,7 @@
   border-radius: 8px;
   color: #1d4ed8;
   font-weight: 700;
-  font-size: 13px;
+  font-size: 0.8125rem;
 }
 
 :root.dark-mode .samdu-news-count-badge {
@@ -299,7 +299,7 @@
   background: rgba(37, 99, 235, 0.92);
   backdrop-filter: blur(6px);
   color: #ffffff;
-  font-size: 12px;
+  font-size: 0.75rem;
   font-weight: 750;
   padding: 5px 12px;
   border-radius: 6px;
@@ -324,7 +324,7 @@
   align-items: center;
   gap: 14px;
   color: #64748b;
-  font-size: 12.5px;
+  font-size: 0.7813rem;
   margin-bottom: 12px;
   flex-wrap: wrap;
 }
@@ -352,7 +352,7 @@
 
 .samdu-hero-title {
   margin: 0 0 14px;
-  font-size: clamp(19px, 2.2vw, 25px);
+  font-size: clamp(1.1875rem, 2.2vw, 1.5625rem);
   font-weight: 800;
   line-height: 1.35;
   color: #0f172a;
@@ -377,7 +377,7 @@
 
 .samdu-hero-desc {
   margin: 0 0 20px;
-  font-size: 14.5px;
+  font-size: 0.9063rem;
   line-height: 1.6;
   color: #475569;
   display: -webkit-box;
@@ -398,7 +398,7 @@
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  font-size: 14px;
+  font-size: 0.875rem;
   font-weight: 700;
   color: #2563eb;
   margin-top: auto;
@@ -492,7 +492,7 @@
   background: rgba(15, 23, 42, 0.85);
   backdrop-filter: blur(4px);
   color: #93c5fd;
-  font-size: 11px;
+  font-size: 0.6875rem;
   font-weight: 750;
   padding: 4px 10px;
   border-radius: 6px;
@@ -514,7 +514,7 @@
 
 .samdu-card-title {
   margin: 0 0 10px;
-  font-size: 16px;
+  font-size: 1rem;
   font-weight: 750;
   line-height: 1.4;
   color: #0f172a;
@@ -543,7 +543,7 @@
 
 .samdu-card-excerpt {
   margin: 0 0 16px;
-  font-size: 13.5px;
+  font-size: 0.8438rem;
   line-height: 1.55;
   color: #64748b;
   display: -webkit-box;
@@ -568,7 +568,7 @@
   padding-top: 12px;
   border-top: 1px solid #f1f5f9;
   color: #2563eb;
-  font-size: 13px;
+  font-size: 0.8125rem;
   font-weight: 700;
 }
 
@@ -610,14 +610,14 @@
 
 .samdu-news-empty-state h3 {
   margin: 0 0 6px;
-  font-size: 18px;
+  font-size: 1.125rem;
   font-weight: 700;
   color: #1e293b;
 }
 
 .samdu-news-empty-state p {
   margin: 0 0 16px;
-  font-size: 14px;
+  font-size: 0.875rem;
   color: #64748b;
 }
 
@@ -627,7 +627,7 @@
   color: #ffffff;
   border: none;
   border-radius: 8px;
-  font-size: 13px;
+  font-size: 0.8125rem;
   font-weight: 600;
   cursor: pointer;
 }
@@ -640,7 +640,7 @@
   padding: 14px 18px;
   background: #f1f5f9;
   border-radius: 10px;
-  font-size: 13px;
+  font-size: 0.8125rem;
   color: #475569;
   margin-bottom: 30px;
 }
@@ -773,7 +773,7 @@
   left: 18px;
   background: #2563eb;
   color: #ffffff;
-  font-size: 11px;
+  font-size: 0.6875rem;
   font-weight: 700;
   padding: 4px 10px;
   border-radius: 6px;
@@ -786,7 +786,7 @@
 
 .samdu-modal-title {
   margin: 0 0 18px;
-  font-size: 22px;
+  font-size: 1.375rem;
   font-weight: 800;
   line-height: 1.35;
   color: #0f172a;
@@ -801,7 +801,7 @@
 }
 
 .samdu-modal-text {
-  font-size: 15px;
+  font-size: 0.9375rem;
   line-height: 1.75;
   color: #334155;
   margin-bottom: 24px;
@@ -845,7 +845,7 @@
   background: #2563eb;
   color: #ffffff;
   border-radius: 8px;
-  font-size: 13.5px;
+  font-size: 0.8438rem;
   font-weight: 650;
   text-decoration: none;
   transition: background 0.2s;
@@ -865,7 +865,7 @@
   background: #f1f5f9;
   border: 1px solid #cbd5e1;
   border-radius: 8px;
-  font-size: 13.5px;
+  font-size: 0.8438rem;
   font-weight: 600;
   color: #475569;
   cursor: pointer;
@@ -916,7 +916,7 @@
   }
   .samdu-news-cat-btn {
     padding: 6px 12px;
-    font-size: 12px;
+    font-size: 0.75rem;
     flex-shrink: 0;
   }
   .samdu-news-cards-grid {
@@ -924,10 +924,10 @@
     gap: 16px;
   }
   .samdu-hero-title {
-    font-size: 18px;
+    font-size: 1.125rem;
   }
   .samdu-hero-desc {
-    font-size: 13px;
+    font-size: 0.8125rem;
   }
   .samdu-modal-media {
     height: 180px;
@@ -936,10 +936,10 @@
     padding: 18px 16px;
   }
   .samdu-modal-title {
-    font-size: 18px;
+    font-size: 1.125rem;
   }
   .samdu-modal-text {
-    font-size: 13.5px;
+    font-size: 0.8438rem;
   }
   .samdu-modal-source-btn {
     width: 100%;

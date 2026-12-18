@@ -31,7 +31,7 @@
   color: #ffffff;
   padding: 6px 14px;
   border-radius: 9999px;
-  font-size: 13px;
+  font-size: 0.8125rem;
   font-weight: 700;
   letter-spacing: 0.02em;
 }
@@ -42,7 +42,7 @@
 }
 
 :root.dark-mode .samdu-calc-badge {
-  background: #3b82f6;
+  background: #2563eb;
 }
 
 :root.vision-mode .samdu-calc-badge {
@@ -52,7 +52,7 @@
 
 .samdu-calc-subtitle {
   margin: 10px 0 0;
-  font-size: 14px;
+  font-size: 0.875rem;
   color: #64748b;
   line-height: 1.5;
 }
@@ -91,7 +91,7 @@
 }
 
 .samdu-calc-label {
-  font-size: 13px;
+  font-size: 0.8125rem;
   font-weight: 700;
   color: #1e293b;
   text-transform: uppercase;
@@ -168,7 +168,7 @@
 }
 
 .samdu-tier-name {
-  font-size: 13.5px;
+  font-size: 0.8438rem;
   font-weight: 600;
   color: #1e293b;
 }
@@ -182,7 +182,7 @@
 }
 
 .samdu-tier-sum {
-  font-size: 13px;
+  font-size: 0.8125rem;
   font-weight: 750;
   color: #2563eb;
   white-space: nowrap;
@@ -213,7 +213,7 @@
   background: #ffffff;
   border: 1.5px solid #e2e8f0;
   border-radius: 8px;
-  font-size: 13px;
+  font-size: 0.8125rem;
   font-weight: 600;
   color: #334155;
   cursor: pointer;
@@ -243,7 +243,7 @@
 }
 
 :root.dark-mode .samdu-period-btn.is-selected {
-  background: #3b82f6;
+  background: #2563eb;
   border-color: #3b82f6;
   color: #ffffff;
 }
@@ -292,7 +292,7 @@
 .samdu-calc-res-tag {
   background: #dbeafe;
   color: #1d4ed8;
-  font-size: 11px;
+  font-size: 0.6875rem;
   font-weight: 750;
   padding: 3px 8px;
   border-radius: 6px;
@@ -310,7 +310,7 @@
 }
 
 .samdu-calc-res-label {
-  font-size: 12.5px;
+  font-size: 0.7813rem;
   color: #64748b;
   font-weight: 600;
 }
@@ -324,7 +324,7 @@
 }
 
 .samdu-calc-huge-amount {
-  font-size: clamp(26px, 3.2vw, 34px);
+  font-size: clamp(1.625rem, 3.2vw, 2.125rem);
   font-weight: 850;
   color: #1e293b;
   line-height: 1.15;
@@ -347,7 +347,7 @@
   padding: 10px 12px;
   background: #f8fafc;
   border-radius: 8px;
-  font-size: 13px;
+  font-size: 0.8125rem;
   color: #475569;
 }
 
@@ -374,7 +374,7 @@
 }
 
 .samdu-calc-tier-desc {
-  font-size: 13px;
+  font-size: 0.8125rem;
   line-height: 1.55;
   color: #64748b;
   padding: 6px 0;
@@ -402,7 +402,7 @@
   color: #ffffff;
   border: none;
   border-radius: 8px;
-  font-size: 13.5px;
+  font-size: 0.8438rem;
   font-weight: 650;
   cursor: pointer;
   transition: all 0.2s ease;
@@ -419,11 +419,11 @@
 }
 
 :root.dark-mode .samdu-calc-copy-btn {
-  background: #3b82f6;
+  background: #2563eb;
 }
 
 :root.dark-mode .samdu-calc-copy-btn:hover {
-  background: #2563eb;
+  background: #1d4ed8;
 }
 
 :root.vision-mode .samdu-calc-copy-btn {
@@ -439,11 +439,11 @@
     margin: 20px 0;
   }
   .samdu-calc-badge {
-    font-size: 11.5px;
+    font-size: 0.7188rem;
     padding: 4px 10px;
   }
   .samdu-calc-subtitle {
-    font-size: 13px;
+    font-size: 0.8125rem;
   }
   .samdu-calc-tier-btn {
     padding: 9px 10px;
@@ -452,13 +452,13 @@
     gap: 6px;
   }
   .samdu-tier-name {
-    font-size: 12.5px;
+    font-size: 0.7813rem;
     flex: 1 1 140px;
     min-width: 0;
     word-break: break-word;
   }
   .samdu-tier-sum {
-    font-size: 12px;
+    font-size: 0.75rem;
     margin-left: auto;
   }
   .samdu-calc-period-options {
@@ -467,19 +467,19 @@
   }
   .samdu-period-btn {
     padding: 7px 6px;
-    font-size: 12px;
+    font-size: 0.75rem;
   }
   .samdu-calc-result-card {
     padding: 16px 14px;
     border-radius: 12px;
   }
   .samdu-calc-huge-amount {
-    font-size: clamp(20px, 6vw, 26px);
+    font-size: clamp(1.25rem, 6vw, 1.625rem);
     word-break: break-word;
   }
   .samdu-calc-monthly-note {
     flex-wrap: wrap;
     gap: 4px;
-    font-size: 12px;
+    font-size: 0.75rem;
   }
 }

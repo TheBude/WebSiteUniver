@@ -39,7 +39,7 @@
 
 .samdu-news-main-title {
   margin: 0;
-  font-size: 26px;
+  font-size: 1.625rem;
   font-weight: 750;
   color: #0f172a;
   letter-spacing: -0.02em;
@@ -74,12 +74,12 @@
 
 .samdu-tab-btn {
   padding: 6px 14px;
-  font-size: 13px;
+  font-size: 0.8125rem;
   font-weight: 600;
   border: none;
   border-radius: 8px;
   background: transparent;
-  color: #64748b;
+  color: #475569;
   cursor: pointer;
   transition: all 0.2s ease;
 }
@@ -116,7 +116,7 @@
   background: transparent;
   border: none;
   color: #2563eb;
-  font-size: 14.5px;
+  font-size: 0.9063rem;
   font-weight: 600;
   cursor: pointer;
   transition: all 0.2s ease;
@@ -228,7 +228,7 @@
   background: rgba(37, 99, 235, 0.9);
   backdrop-filter: blur(4px);
   color: #ffffff;
-  font-size: 12px;
+  font-size: 0.75rem;
   font-weight: 700;
   padding: 5px 12px;
   border-radius: 6px;
@@ -254,7 +254,7 @@
   align-items: center;
   gap: 16px;
   color: #64748b;
-  font-size: 13px;
+  font-size: 0.8125rem;
   margin-bottom: 12px;
 }
 
@@ -279,7 +279,7 @@
 
 .samdu-featured-title {
   margin: 0 0 10px;
-  font-size: 20px;
+  font-size: 1.25rem;
   line-height: 1.35;
   font-weight: 700;
   color: #0f172a;
@@ -304,7 +304,7 @@
 
 .samdu-featured-desc {
   margin: 0 0 18px;
-  font-size: 14px;
+  font-size: 0.875rem;
   line-height: 1.6;
   color: #475569;
   display: -webkit-box;
@@ -327,7 +327,7 @@
   align-items: center;
   gap: 6px;
   color: #2563eb;
-  font-size: 13.5px;
+  font-size: 0.8438rem;
   font-weight: 650;
 }
 
@@ -433,7 +433,7 @@
 
 .samdu-side-title {
   margin: 0;
-  font-size: 15px;
+  font-size: 0.9375rem;
   line-height: 1.4;
   font-weight: 650;
   color: #0f172a;
@@ -477,7 +477,7 @@
     margin-bottom: 35px;
   }
   .samdu-news-main-title {
-    font-size: 20px;
+    font-size: 1.25rem;
   }
   .samdu-news-header {
     flex-direction: column;
@@ -493,12 +493,12 @@
     flex: 1;
     text-align: center;
     padding: 6px 6px;
-    font-size: 12px;
+    font-size: 0.75rem;
   }
   .samdu-news-all-btn {
     align-self: flex-start;
     padding: 4px 6px;
-    font-size: 13px;
+    font-size: 0.8125rem;
   }
   .samdu-card-media {
     height: 180px;
@@ -507,10 +507,10 @@
     padding: 16px 14px;
   }
   .samdu-featured-title {
-    font-size: 16px;
+    font-size: 1rem;
   }
   .samdu-featured-desc {
-    font-size: 13px;
+    font-size: 0.8125rem;
     margin-bottom: 12px;
   }
   .samdu-side-card {
@@ -522,6 +522,6 @@
     height: 70px;
   }
   .samdu-side-title {
-    font-size: 12.5px;
+    font-size: 0.7813rem;
   }
 }

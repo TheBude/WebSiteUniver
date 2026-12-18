@@ -340,7 +340,7 @@ export default function TechCapabilities({ language = 'uz', onNavigate }) {
         if (servicesEl) {
           servicesEl.scrollIntoView({ behavior: 'smooth' });
         } else if (onNavigate) {
-          onNavigate('interactive-services');
+          onNavigate('Universitet tuzilmasi');
         }
         break;
       }
@@ -368,7 +368,7 @@ export default function TechCapabilities({ language = 'uz', onNavigate }) {
     >
       {/* Sarlavha va Badge bloki (UsefulLinks uslubida mukammal uyg'unlashgan) */}
       <div className="mb-8 flex flex-col items-center text-center sm:mb-10">
-        <div className="samdu-tech-badge mb-2.5 inline-flex items-center gap-1.5 rounded-full border border-sky-400/30 bg-sky-500/10 px-3.5 py-1 text-xs font-bold uppercase tracking-wider text-sky-600 dark:bg-sky-500/15 dark:text-sky-300">
+        <div className="samdu-tech-badge mb-2.5 inline-flex items-center gap-1.5 rounded-full border border-sky-400/30 bg-sky-500/10 px-3.5 py-1 text-xs font-bold uppercase tracking-wider text-sky-700 dark:bg-sky-500/15 dark:text-sky-300">
           <svg className="h-3.5 w-3.5 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth="2.5" aria-hidden="true">
             <path strokeLinecap="round" strokeLinejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z" />
           </svg>

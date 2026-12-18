@@ -36,7 +36,7 @@
 
 .samdu-stats-subtitle {
   display: block;
-  font-size: 13px;
+  font-size: 0.8125rem;
   font-weight: 600;
   color: #2563eb;
   text-transform: uppercase;
@@ -54,7 +54,7 @@
 
 .samdu-stats-main-title {
   margin: 0;
-  font-size: 26px;
+  font-size: 1.625rem;
   font-weight: 750;
   color: #0f172a;
   letter-spacing: -0.02em;
@@ -156,7 +156,7 @@
 }
 
 :root.dark-mode .samdu-stat-card:hover .samdu-stat-icon-wrap {
-  background: #3b82f6;
+  background: #1d4ed8;
   color: #ffffff;
 }
 
@@ -166,7 +166,7 @@
 }
 
 .samdu-stat-pill {
-  font-size: 11px;
+  font-size: 0.6875rem;
   font-weight: 700;
   padding: 4px 10px;
   border-radius: 20px;
@@ -187,7 +187,7 @@
 
 /* Sanalish animatsiyasi stili */
 .samdu-stat-number {
-  font-size: 30px;
+  font-size: 1.875rem;
   font-weight: 850;
   line-height: 1.15;
   color: #1e3a8a;
@@ -233,7 +233,7 @@
 
 .samdu-stat-label {
   margin: 0 0 6px;
-  font-size: 15px;
+  font-size: 0.9375rem;
   font-weight: 700;
   color: #0f172a;
   line-height: 1.35;
@@ -249,7 +249,7 @@
 
 .samdu-stat-sub {
   margin: 0;
-  font-size: 12.5px;
+  font-size: 0.7813rem;
   line-height: 1.5;
   color: #64748b;
 }
@@ -274,10 +274,10 @@
     margin-bottom: 32px;
   }
   .samdu-stats-main-title {
-    font-size: 20px;
+    font-size: 1.25rem;
   }
   .samdu-stats-subtitle {
-    font-size: 11px;
+    font-size: 0.6875rem;
   }
   .samdu-stats-badge-line {
     height: 28px;
@@ -294,15 +294,15 @@
     flex-wrap: wrap;
   }
   .samdu-stat-number {
-    font-size: 24px;
+    font-size: 1.5rem;
     word-break: break-word;
   }
   .samdu-stat-label {
-    font-size: 14.5px;
+    font-size: 0.9063rem;
     word-break: break-word;
   }
   .samdu-stat-sub {
-    font-size: 12px;
+    font-size: 0.75rem;
   }
 }
 

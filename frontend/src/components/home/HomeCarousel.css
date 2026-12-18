@@ -108,7 +108,7 @@
 .home-carousel__category {
   margin: 0 0 12px;
   color: #93c5fd;
-  font-size: 14px;
+  font-size: 0.875rem;
   font-weight: 700;
   letter-spacing: 0.05em;
   text-transform: uppercase;
@@ -116,7 +116,7 @@
 
 .home-carousel__content h2 {
   margin: 0;
-  font-size: clamp(24px, 3.2vw, 42px);
+  font-size: clamp(1.5rem, 3.2vw, 2.625rem);
   line-height: 1.2;
   font-weight: 700;
   color: #ffffff;
@@ -156,7 +156,7 @@
   background: transparent;
   border: 1.5px solid rgba(255, 255, 255, 0.45);
   color: #ffffff;
-  font-size: 24px;
+  font-size: 1.5rem;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -251,11 +251,11 @@
     width: calc(100% - 32px);
   }
   .home-carousel__category {
-    font-size: 11px;
+    font-size: 0.6875rem;
     margin-bottom: 6px;
   }
   .home-carousel__content h2 {
-    font-size: clamp(14px, 4.2vw, 18px);
+    font-size: clamp(0.875rem, 4.2vw, 1.125rem);
     line-height: 1.25;
   }
   .home-carousel__nav-zone {
@@ -266,7 +266,7 @@
     opacity: 0.85;
     width: 32px;
     height: 32px;
-    font-size: 14px;
+    font-size: 0.875rem;
   }
   .home-carousel__nav-zone--left {
     padding-left: 6px;

@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { translate } from '../../i18n';
 import LanguageSwitcher from './LanguageSwitcher';
 import DisplayModeControls from '../accessibility/DisplayModeControls';
@@ -154,6 +154,16 @@ function MenuTree({
 
 export default function Sidebar({ isOpen, onClose, onOpen, language, onLanguageChange, isDarkMode, onToggleDarkMode, isVisionMode, onToggleVisionMode }) {
   const [expandedItems, setExpandedItems] = useState(() => new Set());
+
+  // Esc tugmasi ochiq sidebarni yopadi
+  useEffect(() => {
+    if (!isOpen) return undefined;
+    const handleKeyDown = (event) => {
+      if (event.key === 'Escape') onClose();
+    };
+    document.addEventListener('keydown', handleKeyDown);
+    return () => document.removeEventListener('keydown', handleKeyDown);
+  }, [isOpen, onClose]);
 
   const toggleMenu = (id, ancestors) => {
     setExpandedItems((currentItems) => {

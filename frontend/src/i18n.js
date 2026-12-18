@@ -48,6 +48,7 @@ const translations = {
   'Bo‘limlar panelini kengaytirish': ['Bólimler panelin ashıw', 'Развернуть панель разделов', 'Expand sections panel'],
   'Asosiy menyu': ['Bas menyu', 'Главное меню', 'Main menu'],
   'Bosh sahifa': ['Bas bet', 'Главная', 'Home'],
+  'Asosiy mazmunga o‘tish': ['Tiykarǵı mazmunǵa ótiw', 'Перейти к основному содержимому', 'Skip to main content'],
   'SHAROF RASHIDOV NOMIDAGI': ['SHAROF RASHIDOV ATINDAǴI', 'ИМЕНИ ШАРОФА РАШИДОВА', 'NAMED AFTER SHAROF RASHIDOV'],
   'SAMARQAND DAVLAT UNIVERSITETI': ['SAMARQAND MÁMLEKETLIK UNIVERSITETI', 'САМАРКАНДСКИЙ ГОСУДАРСТВЕННЫЙ УНИВЕРСИТЕТ', 'SAMARKAND STATE UNIVERSITY'],
   'SamDu Gerbi': ['SamDU gerbi', 'Герб SamDU', 'SamDU emblem'],

@@ -17,7 +17,8 @@ export default function InnerPage({ pageIdentifier, language = 'uz', onBack }) {
 
   if (!page) {
     return (
-      <div className="samdu-inner-page-container py-16 text-center">
+      <div className="samdu-inner-page-container py-16 text-center" data-testid="page-not-found">
+        <p className="text-5xl font-black mb-2" aria-hidden="true">404</p>
         <h2 className="text-2xl font-bold mb-4">{t('Natija topilmadi')}</h2>
         <button
           type="button"

@@ -2,6 +2,7 @@
  * Samarqand davlat universiteti (SamDU) rasmiy sahifalari va bo'limlarining
  * haqiqiy, faktik va to'liq 4 tilli (uz, qr, ru, en) ma'lumotlar bazasi.
  */
+import { sidebarNavigation } from './sidebarData';
 
 export const samduMajorPages = {
   'Universitet': {
@@ -748,10 +749,34 @@ export const samduMajorPages = {
   },
 };
 
+function safeDecode(value) {
+  try {
+    return decodeURIComponent(value);
+  } catch {
+    return String(value);
+  }
+}
+
+let knownPageLabels = null;
+
+function getKnownPageLabels() {
+  if (!knownPageLabels) {
+    knownPageLabels = new Set();
+    const walk = (items) => {
+      for (const item of items) {
+        knownPageLabels.add(item.label.toLowerCase());
+        if (item.children) walk(item.children);
+      }
+    };
+    walk(sidebarNavigation);
+  }
+  return knownPageLabels;
+}
+
 export function getSamduPageContent(slugOrLabel, language = 'uz') {
   if (!slugOrLabel) return null;
 
-  const cleanQuery = decodeURIComponent(slugOrLabel).replace(/^#/, '').trim();
+  const cleanQuery = safeDecode(slugOrLabel).replace(/^#/, '').trim();
 
   for (const [key, page] of Object.entries(samduMajorPages)) {
     const isKeyMatch = key.toLowerCase() === cleanQuery.toLowerCase();
@@ -762,6 +787,11 @@ export function getSamduPageContent(slugOrLabel, language = 'uz') {
       return formatPage(page, language, key);
     }
   }
+
+  // Faqat menyuda mavjud bo'lgan bo'limlar uchun kontekstli sahifa yaratiladi.
+  // Noma'lum manzil uchun null qaytariladi (InnerPage "topilmadi" holatini ko'rsatadi),
+  // aks holda istalgan matn "rasmiy" sahifa sifatida ko'rinib qolardi.
+  if (!getKnownPageLabels().has(cleanQuery.toLowerCase())) return null;
 
   return generateContextualPage(cleanQuery, language);
 }

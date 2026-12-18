@@ -87,7 +87,7 @@
   color: #ffffff;
   padding: 8px 12px;
   border-radius: 12px;
-  font-size: 12px;
+  font-size: 0.75rem;
   font-weight: 600;
   display: flex;
   align-items: center;
@@ -106,6 +106,25 @@
 @keyframes bubblePop {
   from { opacity: 0; transform: translateY(10px) scale(0.9); }
   to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+.samdu-chat-greeting-open {
+  background: transparent;
+  border: none;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+  padding: 0;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  white-space: nowrap;
+}
+
+.samdu-chat-greeting-open:focus-visible,
+.samdu-chat-greeting-close:focus-visible {
+  outline: 2px solid #93c5fd;
+  outline-offset: 2px;
 }
 
 .samdu-chat-greeting-close {
@@ -219,7 +238,7 @@
 
 .samdu-chat-title-box h3 {
   margin: 0;
-  font-size: 14px;
+  font-size: 0.875rem;
   font-weight: 700;
   color: #ffffff;
   letter-spacing: 0.01em;
@@ -232,7 +251,7 @@
 
 .samdu-chat-title-box p {
   margin: 2px 0 0;
-  font-size: 11px;
+  font-size: 0.6875rem;
   color: #94a3b8;
   line-height: 1;
 }
@@ -307,7 +326,7 @@
 .samdu-chat-bubble {
   padding: 10px 14px;
   border-radius: 14px;
-  font-size: 13px;
+  font-size: 0.8125rem;
   line-height: 1.5;
   word-break: break-word;
   white-space: pre-wrap;
@@ -349,7 +368,7 @@
   color: #93c5fd;
   padding: 6px 12px;
   border-radius: 8px;
-  font-size: 11.5px;
+  font-size: 0.7188rem;
   font-weight: 600;
   cursor: pointer;
   transition: all 0.2s ease;
@@ -388,7 +407,7 @@
   color: #cbd5e1;
   padding: 4px 9px;
   border-radius: 9999px;
-  font-size: 11px;
+  font-size: 0.6875rem;
   font-weight: 500;
   cursor: pointer;
   transition: all 0.2s ease;
@@ -476,7 +495,7 @@
   border: 1px solid rgba(255, 255, 255, 0.15);
   border-radius: 9999px;
   padding: 9px 16px;
-  font-size: 13px;
+  font-size: 0.8125rem;
   color: #ffffff;
   outline: none;
   transition: all 0.2s ease;
@@ -589,7 +608,7 @@
 
   .samdu-chat-bubble {
     padding: 11px 14px;
-    font-size: 14px;
+    font-size: 0.875rem;
     border-radius: 16px;
   }
 
@@ -609,7 +628,7 @@
 
   .samdu-chat-action-btn {
     padding: 6px 12px;
-    font-size: 12px;
+    font-size: 0.75rem;
     min-height: 34px;
     border-radius: 8px;
   }
@@ -618,7 +637,7 @@
     width: 100%;
     justify-content: center;
     padding: 10px 14px;
-    font-size: 13.5px;
+    font-size: 0.8438rem;
     min-height: 42px;
     border-radius: 10px;
   }
@@ -645,7 +664,7 @@
     white-space: nowrap !important;
     flex-shrink: 0 !important;
     padding: 8px 14px !important;
-    font-size: 12.5px !important;
+    font-size: 0.7813rem !important;
     border-radius: 9999px !important;
   }
 
@@ -665,7 +684,7 @@
 
   .samdu-chat-input {
     height: 46px;
-    font-size: 16px; /* iOS Safari auto-zoomining oldini oladi */
+    font-size: 1rem; /* iOS Safari auto-zoomining oldini oladi */
     padding: 8px 14px;
     border-radius: 12px;
   }
@@ -692,7 +711,7 @@
   display: inline-flex;
   align-items: center;
   gap: 5px;
-  font-size: 11px;
+  font-size: 0.6875rem;
   color: #93c5fd;
   margin-top: 2px;
 }
@@ -720,7 +739,7 @@
 .samdu-chat-para {
   margin: 0;
   line-height: 1.55;
-  font-size: 13.5px;
+  font-size: 0.8438rem;
 }
 
 .samdu-chat-para.is-bullet {
@@ -768,7 +787,7 @@
   gap: 4px;
   padding: 3px 7px;
   border-radius: 6px;
-  font-size: 11px;
+  font-size: 0.6875rem;
   font-weight: 600;
   background: rgba(0, 0, 0, 0.04);
   color: #475569;
@@ -805,7 +824,7 @@
 
 .samdu-chat-timestamp {
   margin-left: auto;
-  font-size: 10px;
+  font-size: 0.625rem;
   color: #94a3b8;
 }
 
