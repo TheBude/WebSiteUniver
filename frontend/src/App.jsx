@@ -38,11 +38,13 @@ export default function App() {
   const [visionAppearance, setVisionAppearance] = useState(() => window.localStorage.getItem('samdu-vision-appearance') || 'normal');
   const [visionFontScale, setVisionFontScale] = useState(() => {
     const val = Number(window.localStorage.getItem('samdu-vision-font-scale'));
-    return Number.isFinite(val) && val >= 0 ? val : 0;
+    // Faqat panelda mavjud oraliq (0–50%) qabul qilinadi
+    return Number.isFinite(val) && val >= 0 && val <= 50 ? val : 0;
   });
   const [visionZoomScale, setVisionZoomScale] = useState(() => {
     const val = Number(window.localStorage.getItem('samdu-vision-zoom-scale'));
-    return Number.isFinite(val) && val >= 100 ? val : 100;
+    // Faqat panelda mavjud oraliq (100–130%) qabul qilinadi
+    return Number.isFinite(val) && val >= 100 && val <= 130 ? val : 100;
   });
   const [visionHideImages, setVisionHideImages] = useState(() => window.localStorage.getItem('samdu-vision-hide-images') === 'true');
   const [isVisionToolbarOpen, setIsVisionToolbarOpen] = useState(() => window.localStorage.getItem('samdu-vision-mode') === 'true');
@@ -122,7 +124,6 @@ export default function App() {
 
   useEffect(() => {
     document.documentElement.lang = language === 'qr' ? 'kaa' : language;
-    document.title = translate('Samarqand davlat universiteti', language);
   }, [language]);
 
   useEffect(() => {
@@ -153,10 +154,14 @@ export default function App() {
 
   // Hash-based SPA routing
   useEffect(() => {
+    let previousHash = readHash();
     const handleHashChange = () => {
       const hash = readHash();
       setCurrentHash(hash);
-      window.scrollTo({ top: 0, behavior: 'smooth' });
+      // Maqola ochilganda/yopilganda sahifa yuqoriga sakramasligi kerak
+      const isArticleToggle = hash.startsWith('Yangiliklar/') || previousHash.startsWith('Yangiliklar/');
+      previousHash = hash;
+      if (!isArticleToggle) window.scrollTo({ top: 0, behavior: 'smooth' });
     };
 
     window.addEventListener('hashchange', handleHashChange);
@@ -191,11 +196,7 @@ export default function App() {
   };
 
   const handleNewsSelect = (news) => {
-    if (news.id === 'all') {
-      window.location.hash = 'Yangiliklar';
-    } else {
-      window.location.hash = 'Universitet yangiliklari';
-    }
+    window.location.hash = news.id === 'all' ? 'Yangiliklar' : `Yangiliklar/${news.id}`;
   };
 
   // "#main-content" hash-marshrutlashni buzmasligi uchun fokus qo'lda ko'chiriladi
@@ -205,6 +206,13 @@ export default function App() {
   };
 
   const isHomeView = !currentHash || currentHash === 'bosh-sahifa' || currentHash === 'main' || HOME_SECTION_ANCHORS.includes(currentHash);
+
+  // Bosh sahifada sarlavha sayt nomi; ichki sahifalarda InnerPage o'z sarlavhasini qo'yadi
+  useEffect(() => {
+    if (isHomeView) {
+      document.title = translate('Samarqand davlat universiteti', language);
+    }
+  }, [isHomeView, language]);
 
   // Qidiruvdan kelgan bo'lim hash'i bo'lsa, bosh sahifada shu bo'limga o'tkaziladi
   useEffect(() => {

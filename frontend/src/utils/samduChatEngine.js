@@ -143,9 +143,9 @@ export const knowledgeBase = [
   {
     id: 'scholarships',
     keywords: [
-      'stipendiya', 'stipendiyalar', 'kontrakt', 'tulov', 'narx', 'narxi', 'qancha', 'stipendiya miqdori',
+      'stipendiya', 'stipendiyalar', 'stipendiya miqdori',
       'grant', 'alo', 'alochi', 'doktorantura', 'scholarship', 'scholarships', 'tuition', 'стипендия',
-      'стипендии', 'контракт', 'оплата', 'сколько стипендия', 'narxlari', 'shartnoma'
+      'стипендии', 'сколько стипендия'
     ],
     response: {
       uz: {
@@ -513,6 +513,73 @@ export const knowledgeBase = [
     },
   },
 
+  // 15a. UNIVERSITET RAQAMLARI (talabalar, o'qituvchilar soni)
+  {
+    id: 'university_stats',
+    keywords: [
+      'nechta talaba', 'talabalar soni', 'talaba soni', 'qancha talaba', 'nechta o‘qituvchi', 'nechta oqituvchi',
+      'o‘qituvchilar soni', 'oqituvchilar soni', 'professorlar soni', 'nechta professor', 'raqamlarda',
+      'how many students', 'number of students', 'student count', 'how many professors',
+      'сколько студентов', 'количество студентов', 'число студентов', 'сколько преподавателей'
+    ],
+    response: {
+      uz: {
+        text: '📊 **SamDU raqamlarda:**\n\n• **Talabalar:** 34 635+ (taxminan 35 000)\n• **Professor-o‘qituvchilar:** 1 187+\n• **Fakultetlar va institutlar:** 14 ta fakultet, 8 ta ilmiy-tadqiqot instituti\n• **Bakalavr yo‘nalishlari:** 75+\n• **Xalqaro reyting:** QS World University Rankings — TOP-495\n\n*Aniq va yangilangan statistika uchun universitet devonxonasiga murojaat qiling: +998 (66) 240-38-40.*',
+        link: { hash: 'Universitet', label: 'Universitet haqida' },
+        suggestions: ['Fakultetlar ro‘yxati', 'Qabul 2026', 'Aloqa'],
+      },
+      qr: {
+        text: '📊 **SamDU sanlarda:**\n\n• **Studentler:** 34 635+\n• **Professor-oqıtıwshılar:** 1 187+\n• **Fakultetler:** 14 fakultet, 8 ilimiy-izertlew institutı\n• **Xalıqaralıq reyting:** QS — TOP-495',
+        link: { hash: 'Universitet', label: 'Universitet haqqında' },
+        suggestions: ['Fakultetler', 'Qabıllaw 2026'],
+      },
+      ru: {
+        text: '📊 **СамГУ в цифрах:**\n\n• **Студенты:** 34 635+ (около 35 000)\n• **Профессорско-преподавательский состав:** 1 187+\n• **Факультеты и институты:** 14 факультетов, 8 научно-исследовательских институтов\n• **Направления бакалавриата:** 75+\n• **Международный рейтинг:** QS World University Rankings — TOP-495\n\n*Точную статистику уточняйте в канцелярии: +998 (66) 240-38-40.*',
+        link: { hash: 'Universitet', label: 'Об университете' },
+        suggestions: ['Список факультетов', 'Приём 2026'],
+      },
+      en: {
+        text: '📊 **SamSU in numbers:**\n\n• **Students:** 34,635+ (about 35,000)\n• **Faculty and professors:** 1,187+\n• **Faculties and institutes:** 14 faculties, 8 research institutes\n• **Bachelor programs:** 75+\n• **International ranking:** QS World University Rankings — TOP-495\n\n*For exact, up-to-date statistics please contact the University General Office: +998 (66) 240-38-40.*',
+        link: { hash: 'Universitet', label: 'About the university' },
+        suggestions: ['Faculties list', 'Admissions 2026'],
+      },
+    },
+  },
+
+  // 15b. TO'LOV-KONTRAKT MIQDORI (aniq summa e'lon qilinadigan manbaga yo'naltiriladi)
+  {
+    id: 'tuition_fee',
+    keywords: [
+      'kontrakt', 'tulov', 'narx', 'narxi', 'narxlari', 'shartnoma', 'контракт', 'оплата',
+      'kontrakt narxi', 'kontrakt summasi', 'kontrakt miqdori', 'kontrakt qancha', 'kontrakt puli',
+      'tulov kontrakt', 'to‘lov-kontrakt', 'tolov kontrakt', 'o‘qish narxi', 'oqish narxi', 'o‘qish qancha',
+      'oqish qancha', 'tuition fee', 'tuition cost', 'contract fee', 'contract price', 'how much is tuition',
+      'стоимость обучения', 'сколько стоит обучение', 'стоимость контракта', 'цена контракта'
+    ],
+    response: {
+      uz: {
+        text: '💳 **To‘lov-kontrakt miqdori:**\n\n• Miqdor ta’lim yo‘nalishi va shakliga qarab har o‘quv yili uchun alohida belgilanadi va qabul komissiyasi tomonidan e’lon qilinadi.\n• Aniq summani **Qabul 2026** bo‘limidan yoki qabul komissiyasidan bilib olishingiz mumkin: +998 (66) 240-38-40.\n• Xorijiy talabalar uchun to‘lov-kontrakt miqdori alohida e’lon qilinadi.',
+        link: { hash: 'Qabul 2026', label: 'Qabul 2026 bo‘limiga o‘tish' },
+        suggestions: ['Qabul 2026', 'Stipendiyalar', 'Aloqa'],
+      },
+      qr: {
+        text: '💳 **Tólew-kontrakt muǵdarı:**\n\n• Muǵdar bilimlendiriw baǵdarına qarap hár oqıw jılı ushın belgilenedi hám qabıllaw komissiyası tárepinen járiyalanadı.\n• Anıq summa ushın: +998 (66) 240-38-40.',
+        link: { hash: 'Qabul 2026', label: 'Qabıllaw 2026 beti' },
+        suggestions: ['Qabıllaw 2026', 'Stipendiyalar'],
+      },
+      ru: {
+        text: '💳 **Стоимость контракта:**\n\n• Размер оплаты устанавливается на каждый учебный год в зависимости от направления и формы обучения и объявляется приёмной комиссией.\n• Точную сумму уточняйте в разделе **Приём 2026** или в приёмной комиссии: +998 (66) 240-38-40.\n• Для иностранных студентов стоимость объявляется отдельно.',
+        link: { hash: 'Qabul 2026', label: 'Раздел приёма' },
+        suggestions: ['Приём 2026', 'Размеры стипендий'],
+      },
+      en: {
+        text: '💳 **Tuition-contract fees:**\n\n• Fees are set for each academic year by program and study format and announced by the admissions committee.\n• Please check the exact amount in the **Admissions 2026** section or contact the admissions office: +998 (66) 240-38-40.\n• Fees for international students are announced separately.',
+        link: { hash: 'Qabul 2026', label: 'Admissions Page' },
+        suggestions: ['Admissions 2026', 'Scholarships'],
+      },
+    },
+  },
+
   // 16. TALABALAR HAYOTI, TO'GARAKLAR VA SPORT
   {
     id: 'student_clubs_sports',
@@ -627,9 +694,9 @@ export function getChatBotAnswer(query, language = 'uz') {
           score += 4;
         } else if (stemmed === stemWord(kwLower)) {
           score += 3;
-        } else if (kwLower.length > 4 && (word.startsWith(kwLower) || kwLower.startsWith(word))) {
+        } else if (kwLower.length > 4 && !kwLower.includes(' ') && (word.startsWith(kwLower) || kwLower.startsWith(word))) {
           score += 2.5;
-        } else if (word.length >= 5 && kwLower.length >= 5) {
+        } else if (word.length >= 5 && kwLower.length >= 5 && !kwLower.includes(' ')) {
           // Imloviy xato (Typo tolerance / Levenshtein)
           const dist = levenshteinDistance(word, kwLower);
           if (dist === 1) {

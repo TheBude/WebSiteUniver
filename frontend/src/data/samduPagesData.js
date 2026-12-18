@@ -19,7 +19,7 @@ export const samduMajorPages = {
       ru: 'Самаркандский государственный университет имени Шарофа Рашидова',
       en: 'Samarkand State University named after Sharof Rashidov',
     },
-    image: 'https://www.samdu.uz/upload/images/685a00c356e09-685a00c356e0a-685a00c356e0b-685a00c356e0c.jpg',
+    image: '/images/685a00c356e09.webp',
     lead: {
       uz: 'Samarqand davlat universiteti — O‘zbekiston Respublikasining eng qadimiy va nufuzli oliy ta’lim hamda ilmiy-tadqiqot markazlaridan biridir.',
       qr: 'Samarqand mámleketlik universiteti — Ózbekstan Respublikasınıń eń áyyemgi hám abıraylı joqarı bilimlendiriw hám ilimiy-izertlew oraylarınıń biridir.',
@@ -75,7 +75,7 @@ export const samduMajorPages = {
       ru: 'История Самаркандского государственного университета',
       en: 'History of Samarkand State University',
     },
-    image: 'https://www.samdu.uz/upload/images/690989c4ce9be-690989c4ce9bf-690989c4ce9c0-690989c4ce9c1.jpg',
+    image: '/images/690989c4ce9be.webp',
     lead: {
       uz: 'Samarqand davlat universiteti Markaziy Osiyodagi eng qadimiy va boy ma’rifiy merosga ega ta’lim dargohidir.',
       qr: 'Samarqand mámleketlik universiteti Oraylıq Aziyadaǵı eń áyyemgi hám bay aǵartıwshılıq miyrasına iye bilimlendiriw orayı esaplanadı.',
@@ -130,7 +130,7 @@ export const samduMajorPages = {
       ru: 'Устав Самаркандского государственного университета',
       en: 'Charter of Samarkand State University',
     },
-    image: 'https://www.samdu.uz/upload/images/691852b79a89f-691852b79a8a0-691852b79a8a1-691852b79a8a2.png',
+    image: '/images/691852b79a89f.webp',
     lead: {
       uz: 'Universitet nizomi — SamDU faoliyatining huquqiy asosi, boshqaruv tamoyillari va vazifalarini belgilovchi asosiy ta’sis hujjati.',
       qr: 'Universitet nızamı — SamDU iskerliginiń huqıqıy tiykarı, basqarıw principleri hám wazıypaların belgilewshi tiykarǵı hújjet.',
@@ -176,7 +176,7 @@ export const samduMajorPages = {
       ru: 'Организационная структура Самаркандского государственного университета',
       en: 'Organizational Structure of Samarkand State University',
     },
-    image: 'https://www.samdu.uz/upload/images/685a00c356e09-685a00c356e0a-685a00c356e0b-685a00c356e0c.jpg',
+    image: '/images/685a00c356e09.webp',
     lead: {
       uz: 'SamDU tuzilmasi rektorat, ilmiy-tadqiqot institutlari, fakultetlar, kafedralar, ilmiy markazlar va ma’muriy boshqarmalarni o‘z ichiga oladi.',
       qr: 'SamDU dúzilisi rektorat, ilimiy-izertlew institutları, fakultetler, kafedralar, ilimiy oraylar hám basqarmalardı óz ishine aladı.',
@@ -223,7 +223,7 @@ export const samduMajorPages = {
       ru: 'Реквизиты университета и платежные данные',
       en: 'University Details and Payment Credentials',
     },
-    image: 'https://www.samdu.uz/upload/images/685a00c356e09-685a00c356e0a-685a00c356e0b-685a00c356e0c.jpg',
+    image: '/images/685a00c356e09.webp',
     lead: {
       uz: 'Sharof Rashidov nomidagi Samarqand davlat universitetining rasmiy yuridik va bank rekvizitlari.',
       qr: 'Sharof Rashidov atındaǵı Samarqand mámleketlik universitetiniń rasmiy yuridikalıq hám bank rekvizitleri.',
@@ -280,7 +280,7 @@ export const samduMajorPages = {
       ru: 'Контакты и адрес университета',
       en: 'Contact Information and Location',
     },
-    image: 'https://www.samdu.uz/upload/images/685a00c356e09-685a00c356e0a-685a00c356e0b-685a00c356e0c.jpg',
+    image: '/images/685a00c356e09.webp',
     lead: {
       uz: 'Samarqand davlat universiteti ma’muriyati va bo‘limlari bilan bog‘lanish ma’lumotlari.',
       qr: 'Samarqand mámleketlik universiteti administratsiyası hám bólimleri menen baylanıs maǵlıwmatları.',
@@ -339,7 +339,7 @@ export const samduMajorPages = {
       ru: 'Ректор университета: Рустам Ибрагимович Халмурадов',
       en: 'University Rector: Rustam Ibragimovich Khalmuradov',
     },
-    image: 'https://www.samdu.uz/upload/images/69098ad6aa03f-69098ad6aa040-69098ad6aa041-69098ad6aa042.jpg',
+    image: '/images/69098ad6aa03f.webp',
     lead: {
       uz: 'Rustam Ibragimovich Xolmurodov — texnika fanlari doktori, professor, O‘zbekiston Respublikasi fan arbobi, Oliy Majlis Senati a’zosi.',
       qr: 'Rustam Ibragimovich Xolmurodov — texnika ilimleri doktorı, professor, Ózbekstan Respublikası ilim ǵayratkeri, Oliy Majlis Senatı aǵzası.',
@@ -401,7 +401,7 @@ export const samduMajorPages = {
       ru: 'Стипендии студентов',
       en: 'Student Scholarships',
     },
-    image: 'https://www.samdu.uz/upload/images/685a00c356e09-685a00c356e0a-685a00c356e0b-685a00c356e0c.jpg',
+    image: '/images/685a00c356e09.webp',
     lead: {
       uz: 'Sharof Rashidov nomidagi Samarqand davlat universitetida stipendiya tayinlash o‘quv yilida ikki marotaba o‘tkaziladi va stipendiyalar yakuniy nazorat natijalariga asosan universitet rektorining buyrug‘i bilan tayinlanadi va to‘lanadi.',
       qr: 'Sharof Rashidov atındaǵı Samarqand mámleketlik universitetinde stipendiya tayınlaw oqıw jılında eki mártebe ótkeriledi hám stipendiyalar juwmaqlawshı qadaǵalaw nátiyjelerine tiykarlanıp universitet rektorınıń buyrıǵı menen tayınlanadı hám tólenedi.',
@@ -840,67 +840,70 @@ function generateContextualPage(label, lang) {
   let categoryRu = 'Подразделение университета';
   let categoryEn = 'University Division';
 
-  let image = 'https://www.samdu.uz/upload/images/685a00c356e09-685a00c356e0a-685a00c356e0b-685a00c356e0c.jpg';
+  let image = '/images/685a00c356e09.webp';
 
   if (isFaculty) {
     categoryUz = 'Fakultet';
     categoryQr = 'Fakultet';
     categoryRu = 'Факультет';
     categoryEn = 'Faculty';
-    image = 'https://www.samdu.uz/upload/images/691852b79a89f-691852b79a8a0-691852b79a8a1-691852b79a8a2.png';
+    image = '/images/691852b79a89f.webp';
   } else if (isInstitute) {
     categoryUz = 'Ilmiy-tadqiqot instituti';
     categoryQr = 'Ilimiy-izertlew institutı';
     categoryRu = 'Научно-исследовательский институт';
     categoryEn = 'Research Institute';
-    image = 'https://www.samdu.uz/upload/images/69258ee414acf-69258ee414ad0-69258ee414ad1-69258ee414ad2.jpg';
+    image = '/images/69258ee414acf.webp';
   } else if (isAdmission) {
     categoryUz = 'Qabul 2026';
     categoryQr = 'Qabıllaw 2026';
     categoryRu = 'Приём 2026';
     categoryEn = 'Admissions 2026';
-    image = 'https://www.samdu.uz/upload/images/690989c4ce9be-690989c4ce9bf-690989c4ce9c0-690989c4ce9c1.jpg';
+    image = '/images/690989c4ce9be.webp';
   } else if (isLeadership) {
     categoryUz = 'Rahbariyat va boshqaruv';
     categoryQr = 'Basshılıq hám basqarıw';
     categoryRu = 'Руководство и управление';
     categoryEn = 'Leadership & Administration';
-    image = 'https://www.samdu.uz/upload/images/69098ad6aa03f-69098ad6aa040-69098ad6aa041-69098ad6aa042.jpg';
+    image = '/images/69098ad6aa03f.webp';
   }
 
   const categoryMap = { uz: categoryUz, qr: categoryQr, ru: categoryRu, en: categoryEn };
 
-  const descUz = [
-    'Sharof Rashidov nomidagi Samarqand davlat universiteti tarkibidagi "' + label + '" bo‘yicha rasmiy ma’lumotlar va faoliyat yo‘nalishlari.',
-    'Ushbu bo‘lim universitetning o‘quv-uslubiy, ilmiy-tadqiqot hamda ma’naviy-ma’rifiy strategiyasiga muvofiq zamonaviy standartlar asosida faoliyat olib boradi.',
-    'Batafsil ma’lumotlar, hujjatlar to‘plami va qabul vaqtlari bo‘yicha universitet bosh binosi yoki tegishli dekanat/boshqarmaga murojaat qilishingiz mumkin.',
-  ];
-
-  const descQr = [
-    'Sharof Rashidov atındaǵı Samarqand mámleketlik universiteti quramındaǵı «' + label + '» boyınsha rasmiy maǵlıwmatlar hám iskerlik baǵdarları.',
-    'Bul bólim universitet strategiyasına muwapıq zamanagóy standartlar tiykarında xızmet kórsetpekte.',
-  ];
-
-  const descRu = [
-    'Официальная информация и направления деятельности подразделения «' + label + '» Самаркандского государственного университета имени Шарофа Рашидова.',
-    'Данное подразделение осуществляет свою деятельность в соответствии с современными образовательными стандартами и научно-исследовательской стратегией СамГУ.',
-    'За дополнительной информацией вы можете обратиться в соответствующий деканат, дирекцию или канцелярию университета.',
-  ];
-
-  const descEn = [
-    'Official information and key activity tracks for "' + label + '" at Samarkand State University named after Sharof Rashidov.',
-    'This department operates in full alignment with modern educational benchmarks and the scientific research strategy of SamSU.',
-    'For further inquiries, prospective applicants and visitors are welcome to contact the respective administration office or the University General Office.',
-  ];
-
+  // Bu bo'lim uchun saytda hali batafsil kontent yo'q. Soxta "rasmiy" ma'lumot
+  // o'ylab topilmaydi: foydalanuvchiga ochiq aytiladi va rasmiy saytga yo'naltiriladi.
   const leadMap = {
-    uz: 'SamDU rasmiy axborot portali: ' + label + ' haqida batafsil ma’lumotlar.',
-    qr: 'SamDU rasmiy maǵlıwmat portalı: ' + label + ' haqqında tolıq maǵlıwmat.',
-    ru: 'Официальный информационный портал СамГУ: подробные сведения о «' + label + '».',
-    en: 'Official SamSU Information Portal: Detailed overview of "' + label + '".',
+    uz: 'Bu bo‘lim bo‘yicha batafsil ma’lumot hozircha shu saytda joylanmagan.',
+    qr: 'Bul bólim boyınsha tolıq maǵlıwmat házirshe usı saytta jaylastırılmaǵan.',
+    ru: 'Подробная информация по этому разделу пока не размещена на этом сайте.',
+    en: 'Detailed information for this section has not been published on this site yet.',
   };
 
-  const paragraphsMap = { uz: descUz, qr: descQr, ru: descRu, en: descEn };
+  const paragraphsMap = {
+    uz: [
+      '«' + label + '» bo‘yicha dolzarb ma’lumotlarni universitetning rasmiy saytidan topishingiz mumkin.',
+      'Savollaringiz bo‘lsa, quyidagi aloqa ma’lumotlari orqali universitet devonxonasiga murojaat qiling.',
+    ],
+    qr: [
+      '«' + label + '» boyınsha aktual maǵlıwmatlardı universitettiń rásmiy saytınan tabıwıńız múmkin.',
+      'Sorawlarıńız bolsa, tómendegi baylanıs maǵlıwmatları arqalı universitet dewonxanasına múrájat etiń.',
+    ],
+    ru: [
+      'Актуальную информацию по разделу «' + label + '» можно найти на официальном сайте университета.',
+      'По всем вопросам обращайтесь в канцелярию университета по контактам ниже.',
+    ],
+    en: [
+      'Up-to-date information on "' + label + '" is available on the official university website.',
+      'For any questions, please contact the University General Office using the details below.',
+    ],
+  };
+
+  const officialLinkLabel = {
+    uz: 'Rasmiy saytda ochish (samdu.uz)',
+    qr: 'Rásmiy saytta ashıw (samdu.uz)',
+    ru: 'Открыть на официальном сайте (samdu.uz)',
+    en: 'Open on the official website (samdu.uz)',
+  };
 
   return {
     id: label.toLowerCase().replace(/[^a-z0-9]+/g, '-'),
@@ -909,20 +912,11 @@ function generateContextualPage(label, lang) {
     lead: leadMap[lang] || leadMap.uz,
     paragraphs: paragraphsMap[lang] || paragraphsMap.uz,
     image,
-    facts: [
-      {
-        label: lang === 'ru' ? 'Статус' : lang === 'en' ? 'Status' : lang === 'qr' ? 'Status' : 'Holati',
-        value: lang === 'ru' ? 'Активно / Официально' : lang === 'en' ? 'Active / Official' : 'Faol / Rasmiy',
-      },
-      {
-        label: lang === 'ru' ? 'Организация' : lang === 'en' ? 'Institution' : lang === 'qr' ? 'Mákeme' : 'Muassasa',
-        value: 'SamDU / SamSU',
-      },
-      {
-        label: lang === 'ru' ? 'Локация' : lang === 'en' ? 'Location' : lang === 'qr' ? 'Mánzil' : 'Manzil',
-        value: lang === 'ru' ? 'Самарканд, Университетский бульвар, 15' : lang === 'en' ? 'Samarkand, University Blvd, 15' : 'Samarqand, Universitet xiyoboni, 15',
-      },
-    ],
+    facts: [],
+    officialLink: {
+      url: 'https://www.samdu.uz',
+      label: officialLinkLabel[lang] || officialLinkLabel.uz,
+    },
     contact: {
       address: '140104, Samarqand shahri, Universitet xiyoboni, 15-uy',
       phone: '+998 (66) 240-38-40',

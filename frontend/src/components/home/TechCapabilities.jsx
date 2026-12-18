@@ -395,13 +395,18 @@ export default function TechCapabilities({ language = 'uz', onNavigate }) {
           const actionLabel = item.actionText[language] || item.actionText.uz;
 
           return (
-            <article
+            <div
               key={item.id}
               className="samdu-tech-card group cursor-pointer"
               tabIndex={0}
               role="button"
               onClick={() => handleAction(item)}
-              onKeyDown={(e) => e.key === 'Enter' && handleAction(item)}
+              onKeyDown={(e) => {
+                if (e.key === 'Enter' || e.key === ' ') {
+                  e.preventDefault();
+                  handleAction(item);
+                }
+              }}
               aria-label={`${cardTitle} — ${actionLabel}`}
             >
               {/* Ikonka bloki */}
@@ -425,7 +430,7 @@ export default function TechCapabilities({ language = 'uz', onNavigate }) {
                   <polyline points="12 5 19 12 12 19" />
                 </svg>
               </div>
-            </article>
+            </div>
           );
         })}
       </div>

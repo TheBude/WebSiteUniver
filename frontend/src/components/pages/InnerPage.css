@@ -1142,3 +1142,32 @@
   color: #fff;
 }
 
+
+/* Shablon sahifalardagi rasmiy sayt havolasi */
+.samdu-official-link {
+  display: inline-flex;
+  align-items: center;
+  margin-top: 8px;
+  padding: 10px 20px;
+  border-radius: 10px;
+  background: #2563eb;
+  color: #ffffff;
+  font-size: 0.875rem;
+  font-weight: 650;
+  text-decoration: none;
+}
+
+.samdu-official-link:hover {
+  background: #1d4ed8;
+}
+
+.samdu-official-link:focus-visible {
+  outline: 3px solid #93c5fd;
+  outline-offset: 2px;
+}
+
+:root.vision-mode .samdu-official-link {
+  background: #ffeb3b;
+  color: #000000;
+  border: 2px solid #ffeb3b;
+}

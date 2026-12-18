@@ -320,7 +320,7 @@ describe('Sidebar toggle', () => {
 
     expect(screen.getByText('Axborot xizmati')).toBeInTheDocument();
     expect(screen.getByText("Birinchi o'quv-uslubiy boshqarma")).toBeInTheDocument();
-    expect(screen.getByText('Buxgalteriya')).toBeInTheDocument();
+    expect(screen.getAllByText('Buxgalteriya').length).toBeGreaterThan(0);
     expect(screen.getByText('Xalqaro hamkorlik boshqarmasi')).toBeInTheDocument();
     expect(screen.getByText('Reja-moliya bo’limi')).toBeInTheDocument();
     expect(screen.getByText('Ta’lim sifatini nazorat qilish bo’limi')).toBeInTheDocument();
@@ -373,7 +373,7 @@ describe('Sidebar toggle', () => {
     const submenuExamples = [
       ["Ma'naviy-ma'rifiy faoliyat", ['Talabalar hayoti', 'Tyutorlik faoliyati', 'Universitet psixologi', "Ma'naviyat rukni"]],
       ['Ilmiy faoliyat', ['Ilmiy markazlar', 'Kengash', 'Ilmiy kengashlar', 'Avtoreferatlar', 'Ilmiy jurnallar', 'Anjumanlar', 'Iqtidorli talabalar', 'Doktorantura', 'Ilmiy laboratoriyalar', 'Ilmiy-innovatsion ishlanmalarni tijoratlashtirish', 'Muzeylar', 'Samarqand davlat universiteti Kuzatuv Kengashi']],
-      ['Moliyaviy faoliyat', ['Xalqaro hamkor tashkilotlar', "Xalqaro o'qituvchilar", "Xorijda malaka oshirish va ta'lim", 'Jalb etilgan sarmoyalar va grantlar', 'Yozgi maktablar', 'Xalqaro IT mutaxassislarini jalb qilish', 'Amaldagi loyihalar']],
+      ['Moliyaviy faoliyat', ['Buxgalteriya', 'Shartnomalar namunasi', 'Bitiruvchi monitoringi', 'Xarajatlar smetasi', 'Tuzilgan shartnomalar']],
       ['Xalqaro aloqalar', ['Xalqaro hamkor tashkilotlar', "Xalqaro o'qituvchilar", "Xorijda malaka oshirish va ta'lim", 'Jalb etilgan sarmoyalar va grantlar', 'Yozgi maktablar', 'Xalqaro IT mutaxassislarini jalb qilish', 'Amaldagi loyihalar']],
     ];
 
@@ -650,17 +650,17 @@ describe('Navbar Animated Ticker', () => {
 
     // Social links: YouTube instead of Twitter
     const youtubeLinks = screen.getAllByRole('link', { name: 'YouTube' });
-    expect(youtubeLinks.some((l) => l.getAttribute('href') === 'https://www.youtube.com/@samduuz')).toBe(true);
+    expect(youtubeLinks.some((l) => l.getAttribute('href') === 'https://www.youtube.com/c/Samarqanddavlatuniversiteti')).toBe(true);
     expect(screen.queryByRole('link', { name: 'Twitter' })).not.toBeInTheDocument();
 
     const telegramLinks = screen.getAllByRole('link', { name: 'Telegram' });
-    expect(telegramLinks.some((l) => l.getAttribute('href') === 'https://t.me/samduuz')).toBe(true);
+    expect(telegramLinks.some((l) => l.getAttribute('href') === 'https://t.me/SamDUeduuz')).toBe(true);
 
     const facebookLinks = screen.getAllByRole('link', { name: 'Facebook' });
-    expect(facebookLinks.some((l) => l.getAttribute('href') === 'https://www.facebook.com/samdu.uz')).toBe(true);
+    expect(facebookLinks.some((l) => l.getAttribute('href') === 'https://www.facebook.com/SamDUeduuzz/')).toBe(true);
 
     const instagramLinks = screen.getAllByRole('link', { name: 'Instagram' });
-    expect(instagramLinks.some((l) => l.getAttribute('href') === 'https://instagram.com/samdu_uz')).toBe(true);
+    expect(instagramLinks.some((l) => l.getAttribute('href') === 'https://www.instagram.com/SamDUeduuz/')).toBe(true);
 
     // Location link
     const locationLink = screen.getByRole('link', { name: /140104, Samarqand shahri, Universitet xiyoboni, 15-uy/i });

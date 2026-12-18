@@ -132,14 +132,13 @@ const activityMenus = {
     'Muzeylar',
     'Samarqand davlat universiteti Kuzatuv Kengashi',
   ],
+  // Rasmiy sayt (samdu.uz) menyusidagi bandlar
   'Moliyaviy faoliyat': [
-    'Xalqaro hamkor tashkilotlar',
-    "Xalqaro o'qituvchilar",
-    "Xorijda malaka oshirish va ta'lim",
-    'Jalb etilgan sarmoyalar va grantlar',
-    'Yozgi maktablar',
-    'Xalqaro IT mutaxassislarini jalb qilish',
-    'Amaldagi loyihalar',
+    'Buxgalteriya',
+    'Shartnomalar namunasi',
+    'Bitiruvchi monitoringi',
+    'Xarajatlar smetasi',
+    'Tuzilgan shartnomalar',
   ],
   'Xalqaro aloqalar': [
     'Xalqaro hamkor tashkilotlar',

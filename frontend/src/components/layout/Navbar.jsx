@@ -162,7 +162,7 @@ export default function HeaderBanner({
                                 {/* Ijtimoiy tarmoqlar havolalari (Twitter o‘rniga YouTube) */}
                                 <div className="flex items-center gap-2.5 text-slate-300">
                                     <a
-                                        href="https://t.me/samduuz"
+                                        href="https://t.me/SamDUeduuz"
                                         target="_blank"
                                         rel="noopener noreferrer"
                                         aria-label="Telegram"
@@ -175,7 +175,7 @@ export default function HeaderBanner({
                                     </a>
 
                                     <a
-                                        href="https://www.facebook.com/samdu.uz"
+                                        href="https://www.facebook.com/SamDUeduuzz/"
                                         target="_blank"
                                         rel="noopener noreferrer"
                                         aria-label="Facebook"
@@ -188,7 +188,7 @@ export default function HeaderBanner({
                                     </a>
 
                                     <a
-                                        href="https://instagram.com/samdu_uz"
+                                        href="https://www.instagram.com/SamDUeduuz/"
                                         target="_blank"
                                         rel="noopener noreferrer"
                                         aria-label="Instagram"
@@ -202,7 +202,7 @@ export default function HeaderBanner({
                                     </a>
 
                                     <a
-                                        href="https://www.youtube.com/@samduuz"
+                                        href="https://www.youtube.com/c/Samarqanddavlatuniversiteti"
                                         target="_blank"
                                         rel="noopener noreferrer"
                                         aria-label="YouTube"

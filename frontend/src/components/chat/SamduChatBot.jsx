@@ -78,6 +78,12 @@ export default function SamduChatBot({ language = 'uz', onNavigate }) {
     }
   }, [isOpen]);
 
+  // Taklif pufagi bir necha soniyadan so'ng o'zi yo'qoladi (kontent ustini yopib turmasligi uchun)
+  useEffect(() => {
+    const timer = window.setTimeout(() => setShowGreeting(false), 12000);
+    return () => window.clearTimeout(timer);
+  }, []);
+
   // Esc tugmasi chat oynasini yopadi va fokusni trigger tugmasiga qaytaradi
   useEffect(() => {
     if (!isOpen) return undefined;
@@ -272,7 +278,7 @@ export default function SamduChatBot({ language = 'uz', onNavigate }) {
   return (
     <>
       {/* 1. Suzuvchi trigger tugmasi va popup */}
-      <div className="samdu-chat-trigger-wrap" aria-label={t('SamDU AI Maslahatchi')}>
+      <div className="samdu-chat-trigger-wrap" role="region" aria-label={t('SamDU AI Maslahatchi')}>
         {showGreeting && !isOpen && (
           <div className="samdu-chat-greeting-bubble">
             <button
@@ -463,7 +469,7 @@ export default function SamduChatBot({ language = 'uz', onNavigate }) {
                 )}
 
                 {/* Tavsiya etilgan keyingi savollar chiplari */}
-                {msg.suggestions && msg.suggestions.length > 0 && (
+                {msg.suggestions && msg.suggestions.length > 0 && msg.suggestions !== (quickPromptChips[language] || quickPromptChips.uz) && (
                   <div className="samdu-chat-suggestions-wrap">
                     {msg.suggestions.map((suggestion, sIdx) => (
                       <button

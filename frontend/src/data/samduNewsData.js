@@ -10,7 +10,7 @@ export const samduNewsList = [
     url: 'https://www.samdu.uz/uz/news/65883',
     date: '06.10.2026',
     views: 1132,
-    image: 'https://www.samdu.uz/upload/cover-images/6ac4d291cbc11-6ac4d291cbc14-6ac4d291cbc15-6ac4d291cbc16.jpg',
+    image: '/images/6ac4d291cbc11.webp',
     category: {
       uz: 'Ijtimoiy faoliyat',
       qr: 'Sociallıq iskerlik',
@@ -54,7 +54,7 @@ export const samduNewsList = [
     url: 'https://www.samdu.uz/uz/news/65879',
     date: '06.10.2026',
     views: 420,
-    image: 'https://www.samdu.uz/upload/cover-images/6ac46001e5fcb-6ac46001e5fce-6ac46001e5fcf-6ac46001e5fd0.png',
+    image: '/images/6ac46001e5fcb.webp',
     category: {
       uz: 'Ma’naviyat va ta’lim',
       qr: 'Ruxıylıq hám tálim',
@@ -95,7 +95,7 @@ export const samduNewsList = [
     url: 'https://www.samdu.uz/uz/news/65872',
     date: '05.10.2026',
     views: 1032,
-    image: 'https://www.samdu.uz/upload/cover-images/6ac3c4533ae13-6ac3c4533ae16-6ac3c4533ae17-6ac3c4533ae18.png',
+    image: '/images/6ac3c4533ae13.webp',
     category: {
       uz: 'Axborot texnologiyalari',
       qr: 'Málimeleme texnologiyaları',
@@ -136,7 +136,7 @@ export const samduNewsList = [
     url: 'https://www.samdu.uz/uz/news/65855',
     date: '30.09.2026',
     views: 1278,
-    image: 'https://www.samdu.uz/upload/cover-images/6abcc6f7dbc4c-6abcc6f7dbc4e-6abcc6f7dbc4f-6abcc6f7dbc50.png',
+    image: '/images/6abcc6f7dbc4c.webp',
     category: {
       uz: 'Xalqaro anjuman',
       qr: 'Xalıqaralıq konferenciya',
@@ -177,7 +177,7 @@ export const samduNewsList = [
     url: 'https://www.samdu.uz/uz/news/65852',
     date: '30.09.2026',
     views: 1186,
-    image: 'https://www.samdu.uz/upload/cover-images/6abcb535987be-6abcb535987c1-6abcb535987c2-6abcb535987c3.png',
+    image: '/images/6abcb535987be.webp',
     category: {
       uz: 'Talabalar hayoti',
       qr: 'Studentler turmısı',
@@ -218,7 +218,7 @@ export const samduNewsList = [
     url: 'https://www.samdu.uz/uz/news/65847',
     date: '30.09.2026',
     views: 1320,
-    image: 'https://www.samdu.uz/upload/cover-images/6abc2f33bfb04-6abc2f33bfb07-6abc2f33bfb08-6abc2f33bfb09.png',
+    image: '/images/6abc2f33bfb04.webp',
     category: {
       uz: 'Inson huquqlari',
       qr: 'Inson huqıqları',
@@ -259,7 +259,7 @@ export const samduNewsList = [
     url: 'https://www.samdu.uz/uz/news/65843',
     date: '30.09.2026',
     views: 1480,
-    image: 'https://www.samdu.uz/upload/cover-images/6abc2da667fdf-6abc2da667fe2-6abc2da667fe3-6abc2da667fe4.png',
+    image: '/images/6abc2da667fdf.webp',
     category: {
       uz: 'Bayram tadbirlari',
       qr: 'Bayram ilajları',
@@ -300,7 +300,7 @@ export const samduNewsList = [
     url: 'https://www.samdu.uz/uz/news/65839',
     date: '30.09.2026',
     views: 1300,
-    image: 'https://www.samdu.uz/upload/cover-images/6abc267894ae4-6abc267894ae8-6abc267894ae9-6abc267894aea.png',
+    image: '/images/6abc267894ae4.webp',
     category: {
       uz: 'Ilmiy tadqiqot',
       qr: 'Ilimiy izertlew',
@@ -341,7 +341,7 @@ export const samduNewsList = [
     url: 'https://www.samdu.uz/uz/news/65802',
     date: '22.09.2026',
     views: 333,
-    image: 'https://www.samdu.uz/upload/cover-images/6ab277173159d-6ab277173159f-6ab27717315a0-6ab27717315a1.jpg',
+    image: '/images/6ab277173159d.webp',
     category: {
       uz: 'Iqtidorli yoshlar',
       qr: 'Qábiletli jaslar',
@@ -375,7 +375,7 @@ export const samduNewsList = [
     url: 'https://www.samdu.uz/uz/news/65793',
     date: '21.09.2026',
     views: 1315,
-    image: 'https://www.samdu.uz/upload/cover-images/6ab15efd99322-6ab15efd99324-6ab15efd99325-6ab15efd99326.png',
+    image: '/images/6ab15efd99322.webp',
     category: {
       uz: 'Universitet tarixi',
       qr: 'Universitet tariyxı',
@@ -410,7 +410,7 @@ export const samduNewsList = [
     url: 'https://www.samdu.uz/uz/news/65786',
     date: '21.09.2026',
     views: 1234,
-    image: 'https://www.samdu.uz/upload/cover-images/6ab1575bd6a44-6ab1575bd6a46-6ab1575bd6a47-6ab1575bd6a48.png',
+    image: '/images/6ab1575bd6a44.webp',
     category: {
       uz: 'Xalqaro aloqalar',
       qr: 'Xalıqaralıq baylanıslar',
@@ -445,7 +445,7 @@ export const samduNewsList = [
     url: 'https://www.samdu.uz/uz/news/65581',
     date: '18.09.2026',
     views: 1187,
-    image: 'https://www.samdu.uz/upload/cover-images/6aad1bcfebefa-6aad1bcfebefc-6aad1bcfebefd-6aad1bcfebefe.jpg',
+    image: '/images/6aad1bcfebefa.webp',
     category: {
       uz: 'Xalqaro e’tirof',
       qr: 'Xalıqaralıq tán alınıw',

@@ -72,7 +72,7 @@ export default function RectorWelcome({ language = 'uz', onNavigate }) {
         <div className="samdu-rector-media">
           <div className="samdu-rector-img-box">
             <img
-              src="https://www.samdu.uz/upload/images/69098ad6aa03f-69098ad6aa040-69098ad6aa041-69098ad6aa042.jpg"
+              src="/images/69098ad6aa03f.webp"
               alt={t('Rustam Ibragimovich Xolmurodov')}
               className="samdu-rector-img"
               loading="lazy"
@@ -105,7 +105,7 @@ export default function RectorWelcome({ language = 'uz', onNavigate }) {
               <div key={idx} className="samdu-pillar-item">
                 <div className="samdu-pillar-dot" />
                 <div>
-                  <h4 className="samdu-pillar-title">{pillar.title[language] || pillar.title.uz}</h4>
+                  <h3 className="samdu-pillar-title">{pillar.title[language] || pillar.title.uz}</h3>
                   <p className="samdu-pillar-desc">{pillar.desc[language] || pillar.desc.uz}</p>
                 </div>
               </div>

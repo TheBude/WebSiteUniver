@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useEffect } from 'react';
 import { translate } from '../../i18n';
 import { getSamduPageContent } from '../../data/samduPagesData';
 import ScholarshipCalculator from './ScholarshipCalculator';
@@ -9,11 +9,24 @@ import './InnerPage.css';
 export default function InnerPage({ pageIdentifier, language = 'uz', onBack }) {
   const t = (key) => translate(key, language);
 
+  const isNews = pageIdentifier === 'Yangiliklar' || pageIdentifier === 'Universitet yangiliklari' || (typeof pageIdentifier === 'string' && pageIdentifier.startsWith('Yangiliklar/'));
+  const page = isNews ? null : getSamduPageContent(pageIdentifier, language);
+  const pageTitle = isNews ? t('Yangiliklar') : page?.title;
+
+  // Brauzer sarlavhasi ichki sahifa nomini aks ettiradi (tab, tarix, ekran o'qish dasturlari uchun)
+  useEffect(() => {
+    const siteName = translate('Samarqand davlat universiteti', language);
+    document.title = pageTitle ? `${pageTitle} — ${siteName}` : siteName;
+  }, [pageTitle, language]);
+
   if (pageIdentifier === 'Yangiliklar' || pageIdentifier === 'Universitet yangiliklari') {
     return <NewsPage language={language} onBack={onBack} />;
   }
 
-  const page = getSamduPageContent(pageIdentifier, language);
+  // Alohida maqola: #Yangiliklar/<id>
+  if (typeof pageIdentifier === 'string' && pageIdentifier.startsWith('Yangiliklar/')) {
+    return <NewsPage language={language} onBack={onBack} articleId={pageIdentifier.slice('Yangiliklar/'.length)} />;
+  }
 
   if (!page) {
     return (
@@ -139,16 +152,27 @@ export default function InnerPage({ pageIdentifier, language = 'uz', onBack }) {
             <p key={idx} className="samdu-page-paragraph">{p}</p>
           ))}
 
+          {page.officialLink && (
+            <a
+              href={page.officialLink.url}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="samdu-official-link"
+            >
+              {page.officialLink.label}
+            </a>
+          )}
+
           {page.table && (
             <div className="samdu-inner-table-wrap">
               {page.table.title && (
-                <h3 className="samdu-section-heading">
+                <h2 className="samdu-section-heading">
                   <svg className="samdu-heading-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
                     <rect x="3" y="3" width="18" height="18" rx="2" />
                     <path d="M3 9h18M3 15h18M9 3v18M15 3v18" />
                   </svg>
                   <span>{page.table.title}</span>
-                </h3>
+                </h2>
               )}
               <div className="samdu-table-responsive">
                 <table className="samdu-data-table">
@@ -210,7 +234,7 @@ export default function InnerPage({ pageIdentifier, language = 'uz', onBack }) {
                 <div key={idx} className="samdu-inner-section-card">
                   <div className="samdu-section-card-header">
                     {sec.badge && <span className="samdu-section-badge">{sec.badge}</span>}
-                    <h4 className="samdu-section-card-title">{sec.title}</h4>
+                    <h3 className="samdu-section-card-title">{sec.title}</h3>
                   </div>
                   {sec.description && (
                     <p className="samdu-section-card-desc">{sec.description}</p>
@@ -237,12 +261,12 @@ export default function InnerPage({ pageIdentifier, language = 'uz', onBack }) {
           {page.cards && page.cards.length > 0 && (
             <div className="samdu-inner-cards-section">
               {page.cardsTitle && (
-                <h3 className="samdu-section-heading">
+                <h2 className="samdu-section-heading">
                   <svg className="samdu-heading-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
                     <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2" />
                   </svg>
                   <span>{page.cardsTitle}</span>
-                </h3>
+                </h2>
               )}
               <div className="samdu-inner-cards-grid">
                 {page.cards.map((card, idx) => (
@@ -252,7 +276,7 @@ export default function InnerPage({ pageIdentifier, language = 'uz', onBack }) {
                         <span className="samdu-card-tag">{card.tag}</span>
                       </div>
                     )}
-                    <h4 className="samdu-card-title">{card.title}</h4>
+                    <h3 className="samdu-card-title">{card.title}</h3>
                     <p className="samdu-card-desc">{card.description}</p>
                   </div>
                 ))}
@@ -278,7 +302,7 @@ export default function InnerPage({ pageIdentifier, language = 'uz', onBack }) {
         <aside className="samdu-page-sidebar">
           {page.facts && page.facts.length > 0 && (
             <div className="samdu-sidebar-card">
-              <h3 className="samdu-sidebar-card-title">{t('Muhim faktlar')}</h3>
+              <h2 className="samdu-sidebar-card-title">{t('Muhim faktlar')}</h2>
               <ul className="samdu-facts-list">
                 {page.facts.map((fact, idx) => (
                   <li key={idx} className="samdu-fact-item">
@@ -292,7 +316,7 @@ export default function InnerPage({ pageIdentifier, language = 'uz', onBack }) {
 
           {page.contact && (
             <div className="samdu-sidebar-card samdu-contact-card">
-              <h3 className="samdu-sidebar-card-title">{t('Bog‘lanish')}</h3>
+              <h2 className="samdu-sidebar-card-title">{t('Bog‘lanish')}</h2>
               <div className="samdu-sidebar-contact">
                 {page.contact.address && (
                   <div className="samdu-side-contact-item">

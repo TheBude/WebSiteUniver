@@ -274,7 +274,7 @@ export default function QuickServices({ language = 'uz', onServiceClick }) {
                   )}
                 </div>
                 <div className="samdu-service-text-box">
-                  <h4 className="samdu-service-title">{title}</h4>
+                  <h3 className="samdu-service-title">{title}</h3>
                 </div>
               </div>
             );

@@ -1,20 +1,54 @@
-import React, { useState, useMemo } from 'react';
+import React, { useEffect, useRef, useState, useMemo } from 'react';
 import { translate } from '../../i18n';
 import { samduNewsList } from '../../data/samduNewsData';
+import { homeNews } from '../../data/samduHomeNews';
 import './NewsPage.css';
 
-export default function NewsPage({ language = 'uz', onBack }) {
+// Yangiliklar sahifasidagi barcha maqolalar (bosh sahifadagi kartochkalar ham shu yerda ochiladi)
+// Ba'zi bosh sahifa yangiliklarida qisqa matn (excerpt) yo'q: sarlavha asosida to'ldiriladi
+const allNews = [...samduNewsList, ...homeNews].map((item) => ({ ...item, excerpt: item.excerpt || item.title }));
+
+const activateOn = (action) => (event) => {
+  if (event.key === 'Enter' || event.key === ' ') {
+    event.preventDefault();
+    action();
+  }
+};
+
+export default function NewsPage({ language = 'uz', onBack, articleId = null }) {
   const t = (key) => translate(key, language);
 
   const [searchQuery, setSearchQuery] = useState('');
   const [selectedCategory, setSelectedCategory] = useState('all');
-  const [activeArticle, setActiveArticle] = useState(null);
+  const modalCloseRef = useRef(null);
+
+  // Ochiq maqola manzildan (#Yangiliklar/<id>) olinadi: Back tugmasi va havolalar ishlaydi
+  const activeArticle = articleId ? allNews.find((item) => item.id === articleId) || null : null;
+  const openArticle = (article) => {
+    window.location.hash = `Yangiliklar/${article.id}`;
+  };
+  const closeArticle = () => {
+    window.location.hash = 'Yangiliklar';
+  };
+
+  // Modal ochilganda fokus yopish tugmasiga o'tadi, Esc yopadi
+  useEffect(() => {
+    if (!activeArticle) return undefined;
+    modalCloseRef.current?.focus();
+    const handleKeyDown = (event) => {
+      if (event.key === 'Escape') {
+        window.location.hash = 'Yangiliklar';
+      }
+    };
+    document.addEventListener('keydown', handleKeyDown);
+    return () => document.removeEventListener('keydown', handleKeyDown);
+  }, [activeArticle]);
 
   // Unikal kategoriyalarni yig'ib olish
   const categories = useMemo(() => {
     const list = [{ id: 'all', labelKey: 'Barchasi' }];
     const seen = new Set();
-    for (const item of samduNewsList) {
+    for (const item of allNews) {
       const cat = item.category[language] || item.category.uz;
       if (!seen.has(cat)) {
         seen.add(cat);
@@ -26,7 +60,7 @@ export default function NewsPage({ language = 'uz', onBack }) {
 
   // Qidiruv va toifa bo'yicha saralash
   const filteredNews = useMemo(() => {
-    return samduNewsList.filter((item) => {
+    return allNews.filter((item) => {
       const title = (item.title[language] || item.title.uz).toLowerCase();
       const excerpt = (item.excerpt[language] || item.excerpt.uz).toLowerCase();
       const category = (item.category[language] || item.category.uz);
@@ -202,10 +236,10 @@ export default function NewsPage({ language = 'uz', onBack }) {
         <section className="samdu-news-featured-hero">
           <div
             className="samdu-hero-card"
-            onClick={() => setActiveArticle(featuredArticle)}
+            onClick={() => openArticle(featuredArticle)}
             role="button"
             tabIndex={0}
-            onKeyDown={(e) => e.key === 'Enter' && setActiveArticle(featuredArticle)}
+            onKeyDown={activateOn(() => openArticle(featuredArticle))}
           >
             <div className="samdu-hero-media">
               <img
@@ -269,13 +303,13 @@ export default function NewsPage({ language = 'uz', onBack }) {
             const category = article.category[language] || article.category.uz;
 
             return (
-              <article
+              <div
                 key={article.id}
                 className="samdu-news-modern-card"
-                onClick={() => setActiveArticle(article)}
+                onClick={() => openArticle(article)}
                 role="button"
                 tabIndex={0}
-                onKeyDown={(e) => e.key === 'Enter' && setActiveArticle(article)}
+                onKeyDown={activateOn(() => openArticle(article))}
               >
                 <div className="samdu-card-img-box">
                   <img src={article.image} alt={title} className="samdu-card-thumb" loading="lazy" decoding="async" />
@@ -312,7 +346,7 @@ export default function NewsPage({ language = 'uz', onBack }) {
                     </svg>
                   </div>
                 </div>
-              </article>
+              </div>
             );
           })}
         </div>
@@ -381,9 +415,10 @@ export default function NewsPage({ language = 'uz', onBack }) {
       {activeArticle && (
         <div
           className="samdu-news-modal-overlay"
-          onClick={() => setActiveArticle(null)}
+          onClick={closeArticle}
           role="dialog"
           aria-modal="true"
+          aria-label={activeArticle.title[language] || activeArticle.title.uz}
         >
           <div
             className="samdu-news-modal-content"
@@ -392,7 +427,8 @@ export default function NewsPage({ language = 'uz', onBack }) {
             <button
               type="button"
               className="samdu-news-modal-close"
-              onClick={() => setActiveArticle(null)}
+              ref={modalCloseRef}
+              onClick={closeArticle}
               aria-label="Yopish"
             >
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
@@ -449,7 +485,7 @@ export default function NewsPage({ language = 'uz', onBack }) {
 
               <div className="samdu-modal-actions">
                 <a
-                  href={activeArticle.url}
+                  href={activeArticle.url || 'https://www.samdu.uz/uz/news'}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="samdu-modal-source-btn"
@@ -472,7 +508,7 @@ export default function NewsPage({ language = 'uz', onBack }) {
 
                 <button
                   type="button"
-                  onClick={() => setActiveArticle(null)}
+                  onClick={closeArticle}
                   className="samdu-modal-close-btn"
                 >
                   {language === 'ru' ? 'Закрыть' : language === 'en' ? 'Close' : 'Yopish'}
