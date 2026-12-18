@@ -1,5 +1,6 @@
 import { homeCarouselSlides } from '../data/homeCarouselSlides';
 import { sidebarNavigation } from '../data/sidebarData';
+import { structureKeys, structureDepartmentTitles } from '../data/samduStructureKeys';
 import { translate } from '../i18n';
 
 const supportedLanguages = ['uz', 'qr', 'ru', 'en'];
@@ -225,6 +226,20 @@ function getLanguageEntries(language) {
 
   // 1. Yon menyu bo'limlari (172+ sahifa)
   addNavigationEntries(sidebarNavigation, [], language, entries);
+
+  // 1b. Kafedra sahifalari (yon menyuda yo'q, fakultet/institut sahifalaridan ochiladi)
+  const navigationLabels = new Set();
+  const collectLabels = (items) => items.forEach((item) => { navigationLabels.add(item.label); if (item.children) collectLabels(item.children); });
+  collectLabels(sidebarNavigation);
+  for (const key of structureKeys) {
+    if (navigationLabels.has(key)) continue;
+    entries.push(createEntry({
+      label: { uz: key, ...structureDepartmentTitles[key] },
+      breadcrumb: ['Tuzilma', 'Kafedralar'],
+      type: 'Bo‘lim',
+      targetHash: key,
+    }, language));
+  }
 
   // 2. Slayder yangiliklari
   for (const slide of homeCarouselSlides) {

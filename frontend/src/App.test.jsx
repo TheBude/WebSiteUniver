@@ -281,7 +281,7 @@ describe('Sidebar toggle', () => {
 
     expect(screen.getByText('SamDU Markaziy Osiyo xalqlari tillari va madaniyati instituti')).toBeInTheDocument();
     expect(screen.getByText('SamDU Yadro texnologiyalari instituti')).toBeInTheDocument();
-    expect(screen.getAllByText('Sun’iy intellekt va raqamli texnologiyalar instituti')).toHaveLength(2);
+    expect(screen.getByText('Sun’iy intellekt va raqamli texnologiyalar instituti')).toBeInTheDocument();
     expect(screen.getByText('SamDU Agrobiotexnologiyalar va oziq-ovqat xavfsizligi instituti')).toBeInTheDocument();
     expect(screen.getByText('SamDU Muhandislik fizikasi instituti')).toBeInTheDocument();
     expect(screen.getByText('SamDU Turkologiya ilmiy-tadqiqot instituti')).toBeInTheDocument();

@@ -20,6 +20,9 @@ export default defineConfig({
           if (id.includes('samduPagesData')) {
             return 'data-pages';
           }
+          if (id.includes('samduStructureData')) {
+            return 'data-structure';
+          }
           if (id.includes('samduNewsData')) {
             return 'data-news';
           }

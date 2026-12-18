@@ -3,6 +3,7 @@
  * haqiqiy, faktik va to'liq 4 tilli (uz, qr, ru, en) ma'lumotlar bazasi.
  */
 import { sidebarNavigation } from './sidebarData';
+import { structureKeys } from './samduStructureKeys';
 
 export const samduMajorPages = {
   'Universitet': {
@@ -769,6 +770,8 @@ function getKnownPageLabels() {
       }
     };
     walk(sidebarNavigation);
+    // Fakultet, institut va kafedra sahifalari (samduStructureData.js)
+    for (const key of structureKeys) knownPageLabels.add(key.toLowerCase());
   }
   return knownPageLabels;
 }

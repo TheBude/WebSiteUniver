@@ -72,7 +72,7 @@ const structureMenus = {
     'Geografiya va ekologiya fakulteti kafedralari',
     'Tarix fakulteti kafedralari',
     'Psixologiya va ijtimoiy munosabatlar fakulteti kafedralari',
-    'Sun’iy intellekt va raqamli texnologiyalar instituti',
+    'Sun’iy intellekt va raqamli texnologiyalar instituti kafedralari',
     'Yuridik fakulteti kafedralari',
     'Telekommunikatsiya va kompyuter injiniring fakulteti kafedralari',
   ],

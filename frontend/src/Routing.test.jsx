@@ -141,7 +141,7 @@ describe('Chatbot intent matching', () => {
 
 describe('Placeholder pages, titles and stored settings', () => {
   it('menu pages without real content say so and link to the official site', async () => {
-    window.location.hash = '#Matematika fakulteti';
+    window.location.hash = '#Axborot xizmati';
     render(<App />);
 
     expect(await screen.findByRole('link', { name: /Rasmiy saytda ochish/ })).toHaveAttribute('href', 'https://www.samdu.uz');
@@ -150,11 +150,11 @@ describe('Placeholder pages, titles and stored settings', () => {
   });
 
   it('puts the page name into the browser title on inner pages', async () => {
-    window.location.hash = '#Matematika fakulteti';
+    window.location.hash = '#Axborot xizmati';
     render(<App />);
 
     await screen.findByRole('article');
-    await waitFor(() => expect(document.title).toBe('Matematika fakulteti — Samarqand davlat universiteti'));
+    await waitFor(() => expect(document.title).toBe('Axborot xizmati — Samarqand davlat universiteti'));
   });
 
   it('ignores out-of-range vision settings from localStorage', () => {

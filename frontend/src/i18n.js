@@ -96,6 +96,7 @@ const translations = {
   'Kengashlar': ['Keńesler', 'Советы', 'Councils'],
   'SamDU Markaziy Osiyo xalqlari tillari va madaniyati instituti': ['SamDU Oraylıq Aziya xalıqları tilleri hám mádeniyatı instituti', 'Институт языков и культуры народов Центральной Азии SamDU', 'SamDU Institute of Languages and Culture of Central Asian Peoples'],
   'SamDU Yadro texnologiyalari instituti': ['SamDU Yadro texnologiyaları instituti', 'Институт ядерных технологий SamDU', 'SamDU Institute of Nuclear Technologies'],
+  'Sun’iy intellekt va raqamli texnologiyalar instituti kafedralari': ['Jasalma intellekt hám cifrlı texnologiyalar instituti kafedraları', 'Кафедры Института искусственного интеллекта и цифровых технологий', 'Departments of the Institute of Artificial Intelligence and Digital Technologies'],
   'Sun’iy intellekt va raqamli texnologiyalar instituti': ['Jasalma intellekt hám cifrlı texnologiyalar instituti', 'Институт искусственного интеллекта и цифровых технологий', 'Institute of Artificial Intelligence and Digital Technologies'],
   'SamDU Agrobiotexnologiyalar va oziq-ovqat xavfsizligi instituti': ['SamDU Agrobiotexnologiyalar hám azıq-awqat qáwipsizligi instituti', 'Институт агробиотехнологий и продовольственной безопасности SamDU', 'SamDU Institute of Agrobiotechnology and Food Security'],
   'SamDU Muhandislik fizikasi instituti': ['SamDU Injenerlik fizikası instituti', 'Институт инженерной физики SamDU', 'SamDU Institute of Engineering Physics'],

@@ -1,6 +1,7 @@
-import React, { useEffect } from 'react';
+import React, { useEffect, useState } from 'react';
 import { translate } from '../../i18n';
 import { getSamduPageContent } from '../../data/samduPagesData';
+import { findStructureKey, formatStructurePage } from '../../data/samduStructureFormat';
 import ScholarshipCalculator from './ScholarshipCalculator';
 import NewsPage from './NewsPage';
 import SamduLocationMap from '../location/SamduLocationMap';
@@ -10,7 +11,28 @@ export default function InnerPage({ pageIdentifier, language = 'uz', onBack }) {
   const t = (key) => translate(key, language);
 
   const isNews = pageIdentifier === 'Yangiliklar' || pageIdentifier === 'Universitet yangiliklari' || (typeof pageIdentifier === 'string' && pageIdentifier.startsWith('Yangiliklar/'));
-  const page = isNews ? null : getSamduPageContent(pageIdentifier, language);
+
+  // Fakultet, institut va kafedralar: katta ma'lumot fayli faqat kerak bo'lganda yuklanadi
+  const structureKey = isNews ? null : findStructureKey(pageIdentifier);
+  const [structure, setStructure] = useState({ key: null, entry: null });
+  useEffect(() => {
+    if (!structureKey) return undefined;
+    let isActive = true;
+    import('../../data/samduStructureData').then((module) => {
+      if (isActive) setStructure({ key: structureKey, entry: module.structurePages[structureKey] });
+    });
+    return () => {
+      isActive = false;
+    };
+  }, [structureKey]);
+  const isStructureLoading = Boolean(structureKey) && structure.key !== structureKey;
+
+  let page = null;
+  if (!isNews) {
+    page = structureKey
+      ? (isStructureLoading ? null : formatStructurePage(structure.entry, structureKey, language))
+      : getSamduPageContent(pageIdentifier, language);
+  }
   const pageTitle = isNews ? t('Yangiliklar') : page?.title;
 
   // Brauzer sarlavhasi ichki sahifa nomini aks ettiradi (tab, tarix, ekran o'qish dasturlari uchun)
@@ -26,6 +48,16 @@ export default function InnerPage({ pageIdentifier, language = 'uz', onBack }) {
   // Alohida maqola: #Yangiliklar/<id>
   if (typeof pageIdentifier === 'string' && pageIdentifier.startsWith('Yangiliklar/')) {
     return <NewsPage language={language} onBack={onBack} articleId={pageIdentifier.slice('Yangiliklar/'.length)} />;
+  }
+
+  if (isStructureLoading) {
+    return (
+      <div className="samdu-inner-page-container py-24 text-center" data-testid="page-loading">
+        <div className="inline-block h-8 w-8 animate-spin rounded-full border-4 border-solid border-blue-600 border-r-transparent motion-reduce:animate-[spin_1.5s_linear_infinite]" role="status">
+          <span className="sr-only">{t('Yuklanmoqda...')}</span>
+        </div>
+      </div>
+    );
   }
 
   if (!page) {
@@ -234,11 +266,14 @@ export default function InnerPage({ pageIdentifier, language = 'uz', onBack }) {
                 <div key={idx} className="samdu-inner-section-card">
                   <div className="samdu-section-card-header">
                     {sec.badge && <span className="samdu-section-badge">{sec.badge}</span>}
-                    <h3 className="samdu-section-card-title">{sec.title}</h3>
+                    {sec.title && <h2 className="samdu-section-card-title">{sec.title}</h2>}
                   </div>
                   {sec.description && (
                     <p className="samdu-section-card-desc">{sec.description}</p>
                   )}
+                  {sec.paragraphs && sec.paragraphs.map((text, pIdx) => (
+                    <p key={pIdx} className="samdu-section-card-desc">{text}</p>
+                  ))}
                   {sec.items && sec.items.length > 0 && (
                     <ul className="samdu-section-checklist">
                       {sec.items.map((item, itemIdx) => (
@@ -257,6 +292,25 @@ export default function InnerPage({ pageIdentifier, language = 'uz', onBack }) {
               ))}
             </div>
           )}
+
+          {page.relatedLinks && page.relatedLinks.map((group, gIdx) => (
+            <div key={gIdx} className="samdu-related-links">
+              <h2 className="samdu-section-heading">
+                <span>{group.title}</span>
+              </h2>
+              <ul className="samdu-related-links-list">
+                {group.items.map((item, iIdx) => (
+                  <li key={iIdx}>
+                    {item.hash ? (
+                      <a href={`#${item.hash}`} className="samdu-related-link">{item.label}</a>
+                    ) : (
+                      <span className="samdu-related-link is-static">{item.label}</span>
+                    )}
+                  </li>
+                ))}
+              </ul>
+            </div>
+          ))}
 
           {page.cards && page.cards.length > 0 && (
             <div className="samdu-inner-cards-section">
